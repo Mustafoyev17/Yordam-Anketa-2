@@ -1,12 +1,46 @@
 'use client'
 
 import { useState } from "react"
+import {
+  RegistryHeader,
+  CommentsSection,
+  BankFooter,
+  CommentModal,
+  type CommentItem,
+} from "@/components/PageSections"
 
-const images = [
-  "pages/5.png",
-  "pages/6.png",
-  "pages/7.png",
-]
+const comments: CommentItem[] = [
+  {
+    name: "Темурбек Мансуров",
+    text: "Аллах рози болсин сизлардан пулни картамга ташаб беришди",
+    time: "28 сек. назад",
+  },
+  {
+    name: "Дурдона Бектурдиева",
+    text: "Кариндошларим хаммаси олди бизга беришмади илтимос оператор менга ярдам беринг илтимос 🙏",
+    time: "14 сек. назад",
+  },
+  {
+    name: "Сарвар Суюнов",
+    text: "Мен олдим 6.700 млн катта рохмат жуда зарур эдим Аллах рози болсин сизлардан.",
+    time: "26 сек. назад",
+  },
+  {
+    name: "Бобур Шукуров",
+    text: "Комиси толадим 154.000 сум 5 дакика ичида пулни утказиб беришди катта рахмат.",
+    time: "3 сек. назад",
+  },
+  {
+    name: "Aziza Nurmetova",
+    text: "Menga tushdi 6.700.000 milon so’m 100% xammasi rost ekan ishoning",
+    time: "12 сек. назад",
+  },
+  {
+    name: "Мафтуна Ерниязова",
+    text: "100% хаммаси ишончли экан бошида ишонмаганди комисия толавини толашандим 154.000 сом тезда картамга утказиб беришди катта рохмат",
+    time: "21 сек. назад",
+  },
+];
 
 export default function Page2() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -14,7 +48,6 @@ export default function Page2() {
   const [passport, setPassport] = useState("");
   const [showError, setShowError] = useState(false);
 
-  const nameLetterCount = (name.match(/[A-Za-zА-Яа-яЁё]/g) || []).length;
   const isNameValid = name.trim().length >= 1;
   const isPassportValid = passport.length >= 1 && passport.length <= 14;
   const isFormValid = isNameValid && isPassportValid;
@@ -31,7 +64,7 @@ export default function Page2() {
   };
 
   return (
-    <main className="mx-auto flex w-full max-w-[480px] flex-col bg-background overflow-x-hidden relative">
+    <main className="mx-auto flex w-full max-w-[480px] flex-col bg-[#FAFAFA] overflow-x-hidden relative min-h-screen">
       <style>{`
         @keyframes pulse-scale {
           0%, 100% {
@@ -46,86 +79,90 @@ export default function Page2() {
         }
       `}</style>
 
-      <div className="relative">
-        <img src={images[0] || "/placeholder.svg"} alt="Rasm 5" className="block w-full" />
+      <RegistryHeader />
 
-        <div className="absolute inset-x-0 top-[28%] flex flex-col gap-3 px-3">
-          <div className="rounded-[24px] border border-white/70 bg-white/80 p-3 shadow-[0_20px_60px_rgba(18,106,144,0.18)] backdrop-blur-xl">
-            <input
-              type="text"
-              placeholder="Исм ва Фамилиянгиз"
-              pattern="[A-Za-zА-Яа-яЁё' ]+"
-              value={name}
-              onChange={(e) => {
-                const formattedName = e.target.value
-                  .replace(/[ʻ’`]/g, "'")
-                  .replace(/[^A-Za-zА-Яа-яЁё' ]/g, "");
-                setName(formattedName);
-                if (showError) setShowError(false);
-              }}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50/90 px-4 py-3 text-lg font-semibold text-slate-900 shadow-inner outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20 placeholder:text-slate-500"
-            />
-          </div>
-          <div className="rounded-[24px] border border-white/70 bg-white/80 p-3 shadow-[0_20px_60px_rgba(18,106,144,0.18)] backdrop-blur-xl">
-            <input
-              type="text"
-              placeholder="Паспорт серия ракамингиз"
-              inputMode="text"
-              maxLength={14}
-              required
-              value={passport}
-              onChange={(e) => {
-                const formatted = e.target.value.replace(/[^A-Za-zА-Яа-яЁё0-9]/g, "");
-                setPassport(formatted);
-                if (showError) setShowError(false);
-              }}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50/90 px-4 py-3 text-lg font-semibold text-slate-900 shadow-inner outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20 placeholder:text-slate-500"
-            />
-          </div>
-          {showError && (
-            <p className="rounded-2xl bg-rose-500/10 px-3 py-2 text-sm font-medium text-rose-600">
-              Иltimos, барча майдонларни тўлдиринг.
-            </p>
-          )}
-        </div>
+      {/* Form Card (matches 5.png) */}
+      <section className="bg-white px-2.5 pt-3 pb-4 shadow-[0_6px_14px_rgba(0,0,0,0.08)]">
+        <div className="rounded-xl bg-white border border-slate-100 shadow-[0_3px_14px_rgba(0,0,0,0.08)] overflow-hidden">
+          <div className="px-4 pt-6 pb-5">
+            <h2 className="text-center text-[22px] sm:text-[25px] font-bold text-[#222222] leading-snug mb-6">
+              Ёрдам пулини олиш учун
+              <br />
+              акетангизни толдиринг
+            </h2>
 
-        <button
-          onClick={handleSaveAndNavigate}
-          disabled={!isFormValid}
-          aria-label="3-sahifaga o'tish"
-          className={`absolute inset-x-0 top-11/20 mt-12 flex h-[90px] -translate-y-1/2 items-center justify-center break-words px-6 text-center text-[20px] font-bold text-white transition ${isFormValid ? "cursor-pointer bg-[#126A90] animate-pulse-scale" : "cursor-not-allowed bg-slate-400"}`}
-        >
-          Анкетани жонатиш ва пулни картага отказиб олиш
-        </button>
-      </div>
+            <div className="flex flex-col gap-3">
+              <div className="rounded-[24px] border border-slate-200/80 bg-white/90 p-2.5 shadow-[0_12px_30px_rgba(18,106,144,0.12)]">
+                <input
+                  type="text"
+                  placeholder="Исм ва Фамилиянгиз"
+                  pattern="[A-Za-zА-Яа-яЁё' ]+"
+                  value={name}
+                  onChange={(e) => {
+                    const formattedName = e.target.value
+                      .replace(/[ʻ’`]/g, "'")
+                      .replace(/[^A-Za-zА-Яа-яЁё' ]/g, "");
+                    setName(formattedName);
+                    if (showError) setShowError(false);
+                  }}
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50/90 px-4 py-3 text-lg font-semibold text-slate-900 shadow-inner outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20 placeholder:text-slate-500"
+                />
+              </div>
 
-      <img src={images[1] || "/placeholder.svg"} alt="Rasm 6" className="block w-full" />
+              <div className="rounded-[24px] border border-slate-200/80 bg-white/90 p-2.5 shadow-[0_12px_30px_rgba(18,106,144,0.12)]">
+                <input
+                  type="text"
+                  placeholder="Паспорт серия ракамингиз"
+                  inputMode="text"
+                  maxLength={14}
+                  required
+                  value={passport}
+                  onChange={(e) => {
+                    const formatted = e.target.value.replace(/[^A-Za-zА-Яа-яЁё0-9]/g, "");
+                    setPassport(formatted);
+                    if (showError) setShowError(false);
+                  }}
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50/90 px-4 py-3 text-lg font-semibold text-slate-900 shadow-inner outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20 placeholder:text-slate-500"
+                />
+              </div>
 
-      <div className="relative">
-        <img src={images[2] || "/placeholder.svg"} alt="Rasm 7" className="block w-full" />
-        <button onClick={() => setIsModalOpen(true)} className="absolute inset-x-0 bottom-60 mx-4 flex cursor-pointer items-center justify-center gap-2 py-[26px] text-xl font-bold text-white">
-        </button>
-      </div>
-
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4 pt-[200px] backdrop-blur-sm" onClick={() => setIsModalOpen(false)}>
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 text-gray-500" onClick={(e) => e.stopPropagation()}>
-            <div className="mb-4 flex items-center gap-2">
-              <span className="text-xl">🖊</span>
-              <h2 className="text-xl font-bold">комментария ёзиш!</h2>
-            </div>
-            <textarea className="mb-4 h-32 w-full rounded-lg border border-gray-300 p-3 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Комментарияни ёзинг..." />
-            <div className="flex justify-end gap-3">
-              <button onClick={() => setIsModalOpen(false)} className="rounded-full bg-gray-200 px-6 py-2 font-bold text-black">
-                жонатиш
-              </button>
-              <button onClick={() => setIsModalOpen(false)} className="rounded-full bg-red-500 px-6 py-2 font-bold text-white">
-                Бекор килиш
-              </button>
+              {showError && (
+                <p className="rounded-2xl bg-rose-500/10 px-3 py-2 text-sm font-medium text-rose-600">
+                  Илтимос, барча майдонларни тўлдиринг.
+                </p>
+              )}
             </div>
           </div>
+
+          <div className="border-t border-slate-200" />
+
+          <div className="p-3">
+            <button
+              onClick={handleSaveAndNavigate}
+              disabled={!isFormValid}
+              aria-label="3-sahifaga o'tish"
+              className={`w-full flex h-[90px] items-center justify-center rounded-[8px] break-words px-6 text-center text-[20px] font-bold text-white transition ${
+                isFormValid
+                  ? "cursor-pointer bg-[#126A90] animate-pulse-scale"
+                  : "cursor-not-allowed bg-slate-400"
+              }`}
+            >
+              Анкетани жонатиш ва пулни картага отказиб олиш
+            </button>
+          </div>
         </div>
-      )}
+      </section>
+
+      <CommentsSection
+        comments={comments}
+        title="комментариялар"
+        buttonLabel="комментария ёзиш!"
+        onOpenModal={() => setIsModalOpen(true)}
+      />
+
+      <BankFooter onOpenModal={() => setIsModalOpen(true)} />
+
+      <CommentModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </main>
   )
 }

@@ -1,12 +1,46 @@
 'use client'
 
 import { useState } from "react"
+import {
+  RegistryHeader,
+  CommentsSection,
+  BankFooter,
+  CommentModal,
+  type CommentItem,
+} from "@/components/PageSections"
 
-const images = [
-  "pages/11.png",
-  "pages/12.jpg",
-  "pages/13.png",
-]
+const comments: CommentItem[] = [
+  {
+    name: "Шахноза Бегимова",
+    text: "6.7 млн сом картамга ташлаб беришди Катта рахмат юртбошимизга",
+    time: "1 сек. назад",
+  },
+  {
+    name: "Ro'zaxon Bekmurodova",
+    text: "Рахмат катта менга тушди картамга 6.700.000",
+    time: "20 сек. назад",
+  },
+  {
+    name: "Бектемир Шомуродов",
+    text: "Аллах рози болсин силардан",
+    time: "12 сек. назад",
+  },
+  {
+    name: "Жасурбек Алишеров",
+    text: "NDS to’lavini kayerga to’laymiz iltimos o’rgatib yuboringlar",
+    time: "37 сек. назад",
+  },
+  {
+    name: "Дурдона Бектурдиева",
+    text: "Салом хаммага 154 минг комиссия НДС толавини амалга ошириб ёрдам пулини олдим 6.700.000 млн катта рохмат хаммаси ишончли экан",
+    time: "14 сек. назад",
+  },
+  {
+    name: "Темурбек Мансуров",
+    text: "Gap yo’q lekin 100% rost ekan kin Ishonmasa manga yozsin ko’rsataman chekni",
+    time: "28 сек. назад",
+  },
+];
 
 export default function Page4() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -49,7 +83,7 @@ export default function Page4() {
   };
 
   return (
-    <main className="mx-auto flex w-full max-w-[480px] flex-col bg-background overflow-x-hidden relative">
+    <main className="mx-auto flex w-full max-w-[480px] flex-col bg-[#FAFAFA] overflow-x-hidden relative min-h-screen">
       <style>{`
         @keyframes pulse-scale {
           0%, 100% {
@@ -64,108 +98,139 @@ export default function Page4() {
         }
       `}</style>
 
-      <div className="relative">
-        <img src={images[0] || "/placeholder.svg"} alt="Rasm 11" className="block w-full" />
+      <RegistryHeader />
 
-        <div className="absolute inset-x-0 top-[28.5%] flex h-[400px] flex-col gap-4 bg-white/95 px-4 py-4">
-          <div className="flex gap-2">
-            <select value={day} onChange={(e) => setDay(e.target.value)} className="flex-1 rounded-2xl border border-slate-200 bg-slate-50/90 px-3 py-3 text-lg font-bold text-slate-900 shadow-sm outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20">
-              {Array.from({ length: 31 }, (_, i) => (
-                <option key={i + 1}>{String(i + 1).padStart(2, "0")}</option>
-              ))}
+      {/* Form Card (matches 11.png) */}
+      <section className="bg-white px-2.5 pt-3 pb-4 shadow-[0_6px_14px_rgba(0,0,0,0.08)]">
+        <div className="rounded-xl bg-white border border-slate-100 shadow-[0_3px_14px_rgba(0,0,0,0.08)] px-4 pt-6 pb-4">
+          <h2 className="text-center text-[22px] sm:text-[25px] font-bold text-[#222222] leading-snug mb-5">
+            Ёрдам пулини олиш учун
+            <br />
+            акетангизни толдиринг
+          </h2>
+
+          <p className="text-[15px] text-[#333333] mb-2">
+            Тугилган кунингниз
+          </p>
+
+          <div className="flex flex-col gap-4">
+            <div className="flex gap-2">
+              <select
+                value={day}
+                onChange={(e) => setDay(e.target.value)}
+                className="flex-1 rounded-2xl border border-slate-200 bg-slate-50/90 px-3 py-3 text-lg font-bold text-slate-900 shadow-sm outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20"
+              >
+                {Array.from({ length: 31 }, (_, i) => (
+                  <option key={i + 1}>{String(i + 1).padStart(2, "0")}</option>
+                ))}
+              </select>
+              <select
+                value={month}
+                onChange={(e) => setMonth(e.target.value)}
+                className="flex-[1.2] rounded-2xl border border-slate-200 bg-slate-50/90 px-3 py-3 text-lg font-bold text-slate-900 shadow-sm outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20"
+              >
+                <option>Январь</option>
+                <option>Февраль</option>
+                <option>Март</option>
+                <option>Апрель</option>
+                <option>Май</option>
+                <option>Июнь</option>
+                <option>Июль</option>
+                <option>Август</option>
+                <option>Сентябрь</option>
+                <option>Октябрь</option>
+                <option>Ноябрь</option>
+                <option>Декабрь</option>
+              </select>
+              <select
+                value={year}
+                onChange={(e) => setYear(e.target.value)}
+                className="flex-1 rounded-2xl border border-slate-200 bg-slate-50/90 px-3 py-3 text-lg font-bold text-slate-900 shadow-sm outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20"
+              >
+                {Array.from({ length: 100 }, (_, i) => (
+                  <option key={2008 - i}>{2008 - i}</option>
+                ))}
+              </select>
+            </div>
+
+            <select
+              value={gender}
+              onChange={(e) => setGender(e.target.value)}
+              className="w-full rounded-2xl border border-slate-200 bg-slate-50/90 px-3 py-3 text-lg font-bold text-slate-900 shadow-sm outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20"
+            >
+              <option>Эркак</option>
+              <option>Аёл</option>
             </select>
-            <select value={month} onChange={(e) => setMonth(e.target.value)} className="flex-[1.2] rounded-2xl border border-slate-200 bg-slate-50/90 px-3 py-3 text-lg font-bold text-slate-900 shadow-sm outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20">
-              <option>Январь</option>
-              <option>Февраль</option>
-              <option>Март</option>
-              <option>Апрель</option>
-              <option>Май</option>
-              <option>Июнь</option>
-              <option>Июль</option>
-              <option>Август</option>
-              <option>Сентябрь</option>
-              <option>Октябрь</option>
-              <option>Ноябрь</option>
-              <option>Декабрь</option>
+
+            <select
+              value={region}
+              onChange={(e) => {
+                setRegion(e.target.value);
+                if (showError) setShowError(false);
+              }}
+              className="w-full rounded-2xl border border-slate-200 bg-slate-50/90 px-3 py-3 text-lg font-bold text-slate-900 shadow-sm outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20"
+            >
+              <option value="">Худудни белгиланг</option>
+              <option>Тошкент шаҳри</option>
+              <option>Андижон вилояти</option>
+              <option>Бухоро вилояти</option>
+              <option>Жиззах вилояти</option>
+              <option>Қашқадарё вилояти</option>
+              <option>Наманган вилояти</option>
+              <option>Навоий вилояти</option>
+              <option>Самарқанд вилояти</option>
+              <option>Сурхондарё вилояти</option>
+              <option>Сирдарё вилояти</option>
+              <option>Фарғона вилояти</option>
+              <option>Хоразм вилояти</option>
+              <option>Қорақалпогистон Республикаси</option>
             </select>
-            <select value={year} onChange={(e) => setYear(e.target.value)} className="flex-1 rounded-2xl border border-slate-200 bg-slate-50/90 px-3 py-3 text-lg font-bold text-slate-900 shadow-sm outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20">
-              {Array.from({ length: 100 }, (_, i) => (
-                <option key={2008 - i}>{2008 - i}</option>
-              ))}
-            </select>
-          </div>
 
-          <select value={gender} onChange={(e) => setGender(e.target.value)} className="w-full rounded-2xl border border-slate-200 bg-slate-50/90 px-3 py-3 text-lg font-bold text-slate-900 shadow-sm outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20">
-            <option>Эркак</option>
-            <option>Аёл</option>
-          </select>
+            <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-2 shadow-sm">
+              <p className="mb-2 text-sm font-semibold tracking-[1px] text-slate-500">
+                Карта Ракамингизни Киритинг ⏬️⏬️⏬️{" "}
+              </p>
+              <input
+                type="text"
+                inputMode="numeric"
+                placeholder="0000 0000 0000 0000"
+                value={cardNumber}
+                onChange={(e) => handleCardNumberChange(e.target.value)}
+                className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-3 text-lg font-bold tracking-[0.2em] text-slate-900 shadow-inner outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20 placeholder:text-slate-400"
+              />
+            </div>
 
-          <select value={region} onChange={(e) => setRegion(e.target.value)} className="w-full rounded-2xl border border-slate-200 bg-slate-50/90 px-3 py-3 text-lg font-bold text-slate-900 shadow-sm outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20">
-            <option value="">Худудни белгиланг</option>
-            <option>Тошкент шаҳри</option>
-            <option>Андижон вилояти</option>
-            <option>Бухоро вилояти</option>
-            <option>Жиззах вилояти</option>
-            <option>Қашқадарё вилояти</option>
-            <option>Наманган вилояти</option>
-            <option>Навоий вилояти</option>
-            <option>Самарқанд вилояти</option>
-            <option>Сурхондарё вилояти</option>
-            <option>Сирдарё вилояти</option>
-            <option>Фарғона вилояти</option>
-            <option>Хоразм вилояти</option>
-            <option>Қорақалпогистон Республикаси</option>
-          </select>
+            {showError && (
+              <p className="rounded-2xl bg-rose-500/10 px-3 py-2 text-sm font-medium text-rose-600">
+                Илтимос, худуд ва 16 хонали карта ракамини киритинг.
+              </p>
+            )}
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-1 shadow-sm">
-            <p className="mb-2 text-sm font-semibold tracking-[1px] text-slate-500">Карта Ракамингизни Киритинг ⏬️⏬️⏬️ </p>
-            <input
-              type="text"
-              inputMode="numeric"
-              placeholder="0000 0000 0000 0000"
-              value={cardNumber}
-              onChange={(e) => handleCardNumberChange(e.target.value)}
-              className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-3 text-lg font-bold tracking-[0.2em] text-slate-900 shadow-inner outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20 placeholder:text-slate-400"
-            />
+            <button
+              onClick={handleSubmit}
+              disabled={!isFormValid}
+              className={`mt-2 flex h-[96px] w-full items-center justify-center rounded-[8px] px-8 text-center text-[20px] font-bold text-white transition ${
+                isFormValid
+                  ? "cursor-pointer bg-[#126A90] animate-pulse-scale"
+                  : "cursor-not-allowed bg-slate-400"
+              }`}
+            >
+              Анкетани жонатиш ва пулни картага отказиб олиш
+            </button>
           </div>
         </div>
+      </section>
 
-        <button
-          onClick={handleSubmit}
-          disabled={!isFormValid}
-          className={`absolute inset-x-0 bottom-0.5 flex h-[96px] items-center justify-center rounded-[8px] px-8 text-center text-[20px] font-bold text-white transition ${isFormValid ? "cursor-pointer bg-[#126A90] animate-pulse-scale" : "cursor-not-allowed bg-slate-400"}`}
-        >
-          Анкетани жонатиш ва пулни картага отказиб олиш
-        </button>
-      </div>
+      <CommentsSection
+        comments={comments}
+        title="комментариялар"
+        buttonLabel="комментария ёзиш!"
+        onOpenModal={() => setIsModalOpen(true)}
+      />
 
-      <img src={images[1] || "/placeholder.svg"} alt="Rasm 12" className="block w-full" />
+      <BankFooter onOpenModal={() => setIsModalOpen(true)} />
 
-      <div className="relative">
-        <img src={images[2] || "/placeholder.svg"} alt="Rasm 13" className="block w-full" />
-        <button onClick={() => setIsModalOpen(true)} className="absolute inset-x-0 bottom-60 mx-4 flex cursor-pointer items-center justify-center gap-2 py-[26px] text-xl font-bold text-white">
-        </button>
-      </div>
-
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4 pt-[200px] backdrop-blur-sm" onClick={() => setIsModalOpen(false)}>
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 text-gray-500" onClick={(e) => e.stopPropagation()}>
-            <div className="mb-4 flex items-center gap-2">
-              <span className="text-xl">🖊</span>
-              <h2 className="text-xl font-bold">комментария ёзиш!</h2>
-            </div>
-            <textarea className="mb-4 h-32 w-full rounded-lg border border-gray-300 p-3 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Комментарияни ёзинг..." />
-            <div className="flex justify-end gap-3">
-              <button onClick={() => setIsModalOpen(false)} className="rounded-full bg-gray-200 px-6 py-2 font-bold text-black">
-                жонатиш
-              </button>
-              <button onClick={() => setIsModalOpen(false)} className="rounded-full bg-red-500 px-6 py-2 font-bold text-white">
-                Бекор килиш
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <CommentModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </main>
   )
 }

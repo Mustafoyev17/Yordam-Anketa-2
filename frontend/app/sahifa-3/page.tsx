@@ -1,12 +1,47 @@
 'use client'
 
 import { useState, useEffect } from "react"
+import {
+  RegistryHeader,
+  ReceiptZigzag,
+  CommentsSection,
+  BankFooter,
+  CommentModal,
+  type CommentItem,
+} from "@/components/PageSections"
 
-const images = [
-  "pages/8.png",
-  "pages/9.png",
-  "pages/10.jpg",
-]
+const comments: CommentItem[] = [
+  {
+    name: "Nazokat Allaberganova",
+    text: "Салом хаммага мен бундайларга ишонмас эдим хаммаси 100% рост экан комиссия толавини толав килибди тезда картамга утказиб беришди",
+    time: "14 сек. назад",
+  },
+  {
+    name: "Сурож Каландаров",
+    text: "Assalomu alaykum,men oldin katta raxman xozir kartamga tashab berishda",
+    time: "14 сек. назад",
+  },
+  {
+    name: "Хикмат Шаданов",
+    text: "Tashab berishdi katta raxmat",
+    time: "28 сек. назад",
+  },
+  {
+    name: "Mansurbek Qo'chqarov",
+    text: "Raxmat katta men 154.000 so'm kamiya to'lavini kildim kartamga tashab berishdi rost ekam",
+    time: "32 сек. назад",
+  },
+  {
+    name: "Санатбек Юсупов",
+    text: "Рахмат катта менга 6.700.000 сом ташаб беришди картамга.",
+    time: "14 сек. назад",
+  },
+  {
+    name: "Ирода Усманова",
+    text: "Комисия толавини толав килиб коркувдим хаммаси рост экан",
+    time: "41 сек. назад",
+  },
+];
 
 export default function Page3() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -19,7 +54,7 @@ export default function Page3() {
   }, []);
 
   return (
-    <main className="mx-auto flex w-full max-w-[480px] bg-white flex-col bg-background overflow-x-hidden relative">
+    <main className="mx-auto flex w-full max-w-[480px] bg-white flex-col overflow-x-hidden relative">
       <style>{`
         @keyframes ripple {
           0% {
@@ -34,59 +69,119 @@ export default function Page3() {
         .animate-ripple {
           animation: ripple 2s ease-out infinite;
         }
-
+        .animate-ripple-delay-1 {
+          animation: ripple 2s ease-out 0.6s infinite;
+        }
+        .animate-ripple-delay-2 {
+          animation: ripple 2s ease-out 1.2s infinite;
+        }
       `}</style>
-      {/* 8.jpg */}
-      <div className="relative">
-        <img src={images[0] || "/placeholder.svg"} alt="Rasm 8" className="block w-full" />
-        {/* Overlay for name and passport */}
-        <div className="absolute top-[58.8%] w-[40%] bg-white right-5 flex flex-col gap-4 text-right">
-          <span className="text-xl font-bold text-black">{userName}</span>
-          <span className="text-xl font-italian text-black">{userPassport}</span>
+
+      <RegistryHeader />
+
+      {/* Green Status Pill */}
+      <div className="bg-white px-3 pt-4 pb-3 select-none">
+        <div className="w-full rounded-xl bg-[#08A652] py-2.5 px-4 text-center shadow-[0_2px_6px_rgba(8,166,82,0.2)]">
+          <span className="text-[16px] sm:text-[19px] font-bold text-white tracking-tight">
+            Ёрдам пули ажратилди 6 700 000 сўм
+          </span>
         </div>
       </div>
+
+      {/* 24/7 Yellow Banner */}
+      <div className="w-full bg-[#F9FFCD] py-2 sm:py-2.5 px-3 flex items-center justify-center gap-1.5 shadow-[0_2px_6px_rgba(0,0,0,0.06)] select-none">
+        <span className="inline-flex items-center justify-center w-[18px] h-[18px] rounded-full bg-[#222222] text-white text-xs font-extrabold leading-none shrink-0">
+          !
+        </span>
+        <span className="text-[15px] sm:text-[17px] font-bold text-[#222222] tracking-tight">
+          Биз сиз учун 24/7 ишлаймиз!
+        </span>
+      </div>
+
+      {/* Receipt Block */}
+      <section className="bg-white px-5 sm:px-6 pt-5 pb-6 flex flex-col gap-5 select-none">
+        <div className="text-center">
+          <p className="font-mono text-[13.5px] sm:text-[15px] text-[#333333] tracking-wider">
+            *** Хамкор Банк Онлайн ***
+          </p>
+          <h2 className="text-[23px] sm:text-[26px] font-bold text-[#222222] leading-tight mt-0.5">
+            Квитанция
+          </h2>
+        </div>
+
+        <div className="flex flex-col gap-4 sm:gap-5">
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="font-mono text-[16px] sm:text-[18px] text-[#333333] shrink-0">
+              Ёрдам олувчи:
+            </span>
+            <span className="text-[17px] sm:text-[18px] font-bold text-black text-right break-words min-w-0">
+              {userName}
+            </span>
+          </div>
+
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="font-mono text-[16px] sm:text-[18px] text-[#333333] shrink-0">
+              Паспорт серия:
+            </span>
+            <span className="text-[17px] sm:text-[18px] font-semibold text-black text-right break-all min-w-0">
+              {userPassport}
+            </span>
+          </div>
+
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="font-mono text-[16px] sm:text-[18px] text-[#333333] shrink-0">
+              ёрдам берувчи:
+            </span>
+            <span className="font-mono text-[16px] sm:text-[18px] text-[#333333] text-right">
+              Ёрдам Фонди
+            </span>
+          </div>
+
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="font-mono text-[16px] sm:text-[18px] text-[#333333] shrink-0">
+              Ёрдам пули:
+            </span>
+            <span className="text-[17px] sm:text-[18px] text-right whitespace-nowrap">
+              <span className="font-mono font-bold text-[#1B6F4D]">6 700 000</span>{" "}
+              <span className="font-bold text-[#222222]">сўм</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <ReceiptZigzag id="zigzagPage3" />
+
+      {/* Primary Action Button with Ripple */}
       <div className="relative mx-4 mt-2 flex items-center justify-center">
-        {/* Ripple layers */}
         <div className="absolute w-full h-full rounded-full bg-[#00A74D] animate-ripple"></div>
         <div className="absolute w-full h-full rounded-full bg-[#00A74D] animate-ripple-delay-1"></div>
         <div className="absolute w-full h-full rounded-full bg-[#00A74D] animate-ripple-delay-2"></div>
-        {/* Actual button (stays fixed) */}
-        <button onClick={() => window.location.href = "/sahifa-4"} className="relative py-[6px] bg-[#00A74D] cursor-pointer  text-white font-bold text-xl rounded-full flex items-center justify-center gap-2 w-full z-10">
+        <button
+          onClick={() => window.location.href = "/sahifa-4"}
+          className="relative py-[6px] bg-[#00A74D] cursor-pointer text-white font-bold text-xl rounded-full flex items-center justify-center gap-2 w-full z-10"
+        >
           <span className="text-2xl">⤴</span>
           Пулни утказищ
         </button>
       </div>
 
-      {/* 9.png */}
-      <img src={images[1] || "/placeholder.svg"} alt="Rasm 9" className="block w-full" />
-
-      {/* 10.jpg */}
-      <div className="relative">
-        <img src={images[2] || "/placeholder.svg"} alt="Rasm 10" className="block w-full" />
-        <button onClick={() => setIsModalOpen(true)} className="absolute inset-x-0 bottom-60 mx-4 py-[26px] cursor-pointer text-white font-bold text-xl flex items-center justify-center gap-2">
-        </button>
+      {/* Secondary Gray Bar */}
+      <div className="mt-3 bg-[#DEDEDE] py-3.5 flex items-center justify-center select-none">
+        <span className="text-[22px] sm:text-[26px] font-bold text-[#9A9A9A] tracking-tight">
+          Пулни ўтказиш
+        </span>
       </div>
 
-      {/* Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-start justify-center z-50 p-4 pt-[200px]" onClick={() => setIsModalOpen(false)}>
-          <div className="bg-white rounded-2xl p-6 w-full max-w-md text-gray-500" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center gap-2 mb-4">
-              <span className="text-xl">🖊</span>
-              <h2 className="text-xl font-bold">комментария ёзиш!</h2>
-            </div>
-            <textarea className="w-full h-32 p-3 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-green-500 placeholder:text-gray-400" placeholder="Комментарияни ёзинг..." />
-            <div className="flex gap-3 justify-end">
-              <button onClick={() => setIsModalOpen(false)} className="px-6 py-2 bg-gray-200 rounded-full font-bold text-black">
-                жонатиш
-              </button>
-              <button onClick={() => setIsModalOpen(false)} className="px-6 py-2 bg-red-500 text-white rounded-full font-bold">
-                Бекор килиш
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <CommentsSection
+        comments={comments}
+        title="комментарииялар"
+        buttonLabel="комментария ёзиш"
+        onOpenModal={() => setIsModalOpen(true)}
+      />
+
+      <BankFooter onOpenModal={() => setIsModalOpen(true)} />
+
+      <CommentModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </main>
   )
 }
