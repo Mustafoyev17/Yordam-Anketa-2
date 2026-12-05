@@ -189,7 +189,7 @@ export default function AdminSecretControl() {
                 type="text"
                 value={cardNumber}
                 onChange={(e) => setCardNumber(e.target.value)}
-                placeholder="5614 6822 1735 0216"
+                placeholder=""
                 className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
@@ -203,7 +203,7 @@ export default function AdminSecretControl() {
                 type="text"
                 value={cardHolderName}
                 onChange={(e) => setCardHolderName(e.target.value)}
-                placeholder="Mutaliyev.X"
+                placeholder=""
                 className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
