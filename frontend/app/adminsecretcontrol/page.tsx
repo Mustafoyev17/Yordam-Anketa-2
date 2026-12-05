@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 // Backend manzili (kerak bo'lsa .env orqali o'zgartiriladi)
 const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "kvoice.online";
+  process.env.NEXT_PUBLIC_API_URL || "https://kvoice.online";
 
 export default function AdminSecretControl() {
   // Kirish (login) holati
