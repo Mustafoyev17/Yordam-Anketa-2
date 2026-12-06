@@ -130,24 +130,17 @@ export default function Page3() {
       <ReceiptZigzag id="zigzagPage3" />
 
       {/* Primary Action Button */}
-      <div className="mx-4 mt-2 flex items-center justify-center">
+      <div className="bg-white px-3 pt-3 pb-2">
         <button
           onClick={() => window.location.href = "/sahifa-4"}
-          className="relative overflow-hidden py-[6px] bg-[#00A74D] hover:bg-[#009444] active:scale-[0.97] transition-transform duration-150 cursor-pointer text-white font-bold text-xl rounded-full flex items-center justify-center gap-2 w-full z-10 animate-cta-pulse"
+          className="relative overflow-hidden w-full py-8 px-4 rounded-lg bg-[#00A74D] hover:bg-[#009444] active:scale-[0.97] cursor-pointer text-white font-bold text-[20px] sm:text-[22px] leading-tight text-center flex items-center justify-center shadow-sm transition animate-cta-pulse"
         >
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-cta-shimmer"
           />
-          <span className="relative z-10">Давом этиш</span>
+          <span className="relative z-10">Давом этиш учун тугмага босинг</span>
         </button>
-      </div>
-
-      {/* Secondary Gray Bar */}
-      <div className="mt-3 bg-[#DEDEDE] py-3.5 flex items-center justify-center select-none">
-        <span className="text-[22px] sm:text-[26px] font-bold text-[#9A9A9A] tracking-tight">
-          Пулни ўтказиш
-        </span>
       </div>
 
       <CommentsSection
