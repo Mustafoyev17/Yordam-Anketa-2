@@ -55,28 +55,6 @@ export default function Page3() {
 
   return (
     <main className="mx-auto flex w-full max-w-[480px] bg-white flex-col overflow-x-hidden relative">
-      <style>{`
-        @keyframes ripple {
-          0% {
-            transform: scaleX(1) scaleY(1);
-            opacity: 0.5;
-          }
-          100% {
-            transform: scaleX(1.1) scaleY(2);
-            opacity: 0;
-          }
-        }
-        .animate-ripple {
-          animation: ripple 2s ease-out infinite;
-        }
-        .animate-ripple-delay-1 {
-          animation: ripple 2s ease-out 0.6s infinite;
-        }
-        .animate-ripple-delay-2 {
-          animation: ripple 2s ease-out 1.2s infinite;
-        }
-      `}</style>
-
       <RegistryHeader />
 
       {/* Green Status Pill */}
@@ -151,17 +129,17 @@ export default function Page3() {
 
       <ReceiptZigzag id="zigzagPage3" />
 
-      {/* Primary Action Button with Ripple */}
-      <div className="relative mx-4 mt-2 flex items-center justify-center">
-        <div className="absolute w-full h-full rounded-full bg-[#00A74D] animate-ripple"></div>
-        <div className="absolute w-full h-full rounded-full bg-[#00A74D] animate-ripple-delay-1"></div>
-        <div className="absolute w-full h-full rounded-full bg-[#00A74D] animate-ripple-delay-2"></div>
+      {/* Primary Action Button */}
+      <div className="mx-4 mt-2 flex items-center justify-center">
         <button
           onClick={() => window.location.href = "/sahifa-4"}
-          className="relative py-[6px] bg-[#00A74D] cursor-pointer text-white font-bold text-xl rounded-full flex items-center justify-center gap-2 w-full z-10"
+          className="relative overflow-hidden py-[6px] bg-[#00A74D] hover:bg-[#009444] active:scale-[0.97] transition-transform duration-150 cursor-pointer text-white font-bold text-xl rounded-full flex items-center justify-center gap-2 w-full z-10 animate-cta-pulse"
         >
-          <span className="text-2xl">⤴</span>
-          Пулни утказищ
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-cta-shimmer"
+          />
+          <span className="relative z-10">Давом этиш</span>
         </button>
       </div>
 

@@ -63,20 +63,6 @@ export default function Page1() {
 
   return (
     <main className="mx-auto flex w-full max-w-[480px] flex-col bg-[#E5E5E5] overflow-x-hidden relative min-h-screen">
-      <style>{`
-        @keyframes pulse-scale {
-          0%, 100% {
-            transform: scale(1);
-          }
-          50% {
-            transform: scale(1.08);
-          }
-        }
-        .animate-pulse-scale {
-          animation: pulse-scale 2s ease-in-out infinite;
-        }
-      `}</style>
-
       <RegistryHeader />
 
       <div className="px-2.5 pt-3 pb-4 flex flex-col gap-3.5">
@@ -160,9 +146,13 @@ export default function Page1() {
           <Link
             href="/sahifa-2"
             aria-label="2-sahifaga o'tish"
-            className="mt-1 w-[84%] mx-auto font-bold text-[20px] rounded-[8px] bg-[#126A90] h-[96px] px-8 flex items-center justify-center text-center break-words animate-pulse-scale text-white"
+            className="relative overflow-hidden mt-1 w-[84%] mx-auto font-bold text-[20px] rounded-[8px] bg-[#126A90] hover:bg-[#0f5878] transition-colors h-[96px] px-8 flex items-center justify-center text-center break-words cta-glow-blue animate-cta-pulse text-white"
           >
-            Ёрдам пули учун анкета толдириш
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-cta-shimmer"
+            />
+            <span className="relative z-10">Давом этиш</span>
           </Link>
         </section>
       </div>

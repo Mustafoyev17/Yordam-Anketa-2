@@ -84,20 +84,6 @@ export default function Page4() {
 
   return (
     <main className="mx-auto flex w-full max-w-[480px] flex-col bg-[#FAFAFA] overflow-x-hidden relative min-h-screen">
-      <style>{`
-        @keyframes pulse-scale {
-          0%, 100% {
-            transform: scale(1);
-          }
-          50% {
-            transform: scale(1.08);
-          }
-        }
-        .animate-pulse-scale {
-          animation: pulse-scale 2s ease-in-out infinite;
-        }
-      `}</style>
-
       <RegistryHeader />
 
       {/* Form Card (matches 11.png) */}
@@ -209,13 +195,19 @@ export default function Page4() {
             <button
               onClick={handleSubmit}
               disabled={!isFormValid}
-              className={`mt-2 flex h-[96px] w-full items-center justify-center rounded-[8px] px-8 text-center text-[20px] font-bold text-white transition ${
+              className={`relative overflow-hidden mt-2 flex h-[96px] w-full items-center justify-center rounded-[8px] px-8 text-center text-[20px] font-bold text-white transition ${
                 isFormValid
-                  ? "cursor-pointer bg-[#126A90] animate-pulse-scale"
+                  ? "cursor-pointer bg-[#126A90] hover:bg-[#0f5878] cta-glow-blue animate-cta-pulse"
                   : "cursor-not-allowed bg-slate-400"
               }`}
             >
-              Анкетани жонатиш ва пулни картага отказиб олиш
+              {isFormValid && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-cta-shimmer"
+                />
+              )}
+              <span className="relative z-10">Давом этиш</span>
             </button>
           </div>
         </div>

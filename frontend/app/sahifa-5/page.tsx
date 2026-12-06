@@ -263,11 +263,13 @@ export default function Page5() {
         <div className="bg-white px-2.5 pt-2 pb-4">
           <button
             onClick={() => window.location.href = "/sahifa-6"}
-            className="w-full py-4 px-5 rounded-md bg-[#00A74D] hover:bg-[#009444] cursor-pointer text-white font-bold text-[24px] sm:text-[28px] leading-tight text-center shadow-sm transition"
+            className="relative overflow-hidden w-full py-4 px-5 rounded-md bg-[#00A74D] hover:bg-[#009444] cursor-pointer text-white font-bold text-[24px] sm:text-[28px] leading-tight text-center shadow-sm transition animate-cta-pulse"
           >
-            Комиссия тўловини
-            <br />
-            амалга ошириш
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-cta-shimmer"
+            />
+            <span className="relative z-10">Давом этиш</span>
           </button>
         </div>
       </section>
