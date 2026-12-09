@@ -164,7 +164,7 @@ export default function Page6() {
           {cardNumberDisplay}
           {cardHolderNameDisplay && (
             <>
-              <br />
+              <br /> <br />
               {cardHolderNameDisplay}
             </>
           )}
