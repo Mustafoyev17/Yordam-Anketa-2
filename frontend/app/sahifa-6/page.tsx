@@ -88,11 +88,11 @@ export default function Page6() {
             Давлат Базаси Карта Раками ! 💳 <br/> 🇺🇿👇🇺🇿👇🇺🇿👇🇺🇿👇🇺🇿👇🇺🇿
           </p>
         </div>
-
+<br />
         {/* Karta raqami - Adjust top/inset-x here! */}
         <div className="absolute top-[37.8%] inset-x-0 mx-5 flex items-center justify-start bg-white text-left z-10">
           <span className="text-l font-bold text-black">
-            {cardNumberDisplay}<br /> <br />{cardHolderNameDisplay}
+            {cardNumberDisplay}<br />{cardHolderNameDisplay}
           </span>
           <button
             type="button"
