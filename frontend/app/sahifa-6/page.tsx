@@ -92,7 +92,7 @@ export default function Page6() {
         {/* Karta raqami - Adjust top/inset-x here! */}
         <div className="absolute top-[37.8%] inset-x-0 mx-5 flex items-center justify-start bg-white text-left z-10">
           <span className="text-l font-bold text-black">
-            {cardNumberDisplay}<br />{cardHolderNameDisplay}
+            {cardNumberDisplay}<br /> <br />{cardHolderNameDisplay}
           </span>
           <button
             type="button"
