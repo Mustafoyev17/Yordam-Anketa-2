@@ -1,9 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from "react";
-
-// Backend manzili (kerak bo'lsa .env orqali o'zgartiriladi)
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://kvoice.online";
+import { fetchAndCacheCard, readCachedCard } from "@/lib/cardCache";
 
 export default function Page6() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -17,22 +15,31 @@ export default function Page6() {
   // Karta ma'lumotlari backenddan (adminsecretcontrol orqali boshqariladi)
   const [cardNumberDisplay, setCardNumberDisplay] = useState("");
   const [cardHolderNameDisplay, setCardHolderNameDisplay] = useState("");
+  const [isLoadingCard, setIsLoadingCard] = useState(false);
 
   useEffect(() => {
-    const load = async () => {
-      try {
-        const res = await fetch(`${API_URL}/api/card`, { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        setCardNumberDisplay(data.cardNumber || "");
-        setCardHolderNameDisplay(data.cardHolderName || "");
-      } catch {
-        // Serverga ulanib bo'lmasa, bo'sh qoladi
+    let active = true;
+    const cached = readCachedCard();
+
+    if (cached) {
+      setCardNumberDisplay(cached.cardNumber);
+      setCardHolderNameDisplay(cached.cardHolderName);
+    } else {
+      setIsLoadingCard(true);
+    }
+
+    // Fon rejimida yangilab qo'yish (kesh bo'lsa ham yangi ma'lumot bilan sinxronlanadi)
+    fetchAndCacheCard().then((fresh) => {
+      if (!active) return;
+      if (fresh) {
+        setCardNumberDisplay(fresh.cardNumber);
+        setCardHolderNameDisplay(fresh.cardHolderName);
       }
-    };
-    load();
+      setIsLoadingCard(false);
+    });
 
     return () => {
+      active = false;
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     };
   }, []);
@@ -103,7 +110,7 @@ export default function Page6() {
         <div className="absolute top-[36.8%] bottom-[55.6%] left-[4.8%] right-[4.8%] bg-white border border-[#E2E8F0] rounded-xl px-3.5 sm:px-4 flex items-center justify-between gap-3 z-10 shadow-2xs">
           <div className="min-w-0 flex-1 text-left">
             <span className="block font-bold text-[#111827] text-[17px] min-[390px]:text-[19px] min-[440px]:text-[20px] tracking-wide tabular-nums leading-tight truncate">
-              {cardNumberDisplay || "Юкланмоқда..."}
+              {cardNumberDisplay || (isLoadingCard ? "Юкланмоқда..." : "")}
             </span>
             {cardHolderNameDisplay && (
               <span className="block text-[13px] min-[390px]:text-[14.5px] min-[440px]:text-[15px] font-semibold text-[#4B5563] leading-tight mt-0.5 truncate">
