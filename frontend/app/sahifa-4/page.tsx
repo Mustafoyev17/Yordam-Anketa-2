@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 import {
   RegistryHeader,
   CommentsSection,
@@ -43,6 +44,7 @@ const comments: CommentItem[] = [
 ];
 
 export default function Page4() {
+  const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [day, setDay] = useState("01");
   const [month, setMonth] = useState("Январь");
@@ -79,7 +81,7 @@ export default function Page4() {
     localStorage.setItem("formRegion", region);
     localStorage.setItem("formCardNumber", cardNumber.replace(/\s/g, ""));
 
-    window.location.href = "/sahifa-5";
+    router.push("/sahifa-5");
   };
 
   return (

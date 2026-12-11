@@ -1,8 +1,11 @@
 'use client'
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { CommentModal } from "@/components/PageSections";
 import { fetchCardData, readCachedCardData } from "@/lib/cardData";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 function CopyIcon({ gradientId }: { gradientId: string }) {
   return (
@@ -29,19 +32,25 @@ export default function Page6() {
 
   const [cardNumberDisplay, setCardNumberDisplay] = useState("");
   const [cardHolderNameDisplay, setCardHolderNameDisplay] = useState("");
+  const [isLoadingCard, setIsLoadingCard] = useState(false);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     let active = true;
 
     const cached = readCachedCardData();
-    if (cached) {
+    if (cached && (cached.cardNumber || cached.cardHolderName)) {
       setCardNumberDisplay(cached.cardNumber);
       setCardHolderNameDisplay(cached.cardHolderName);
+      setIsLoadingCard(false);
+    } else {
+      setIsLoadingCard(true);
     }
 
     const load = async () => {
       const fresh = await fetchCardData({ force: true });
-      if (!active || !fresh) return;
+      if (!active) return;
+      setIsLoadingCard(false);
+      if (!fresh) return;
       setCardNumberDisplay(fresh.cardNumber);
       setCardHolderNameDisplay(fresh.cardHolderName);
     };
@@ -187,11 +196,11 @@ export default function Page6() {
                 </span>
               )}
             </>
-          ) : (
+          ) : isLoadingCard ? (
             <span className="text-sm font-medium text-slate-400">
               Маълумот юкланмоқда...
             </span>
-          )}
+          ) : null}
         </div>
         <button
           type="button"

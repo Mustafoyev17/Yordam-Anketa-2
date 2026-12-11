@@ -10,16 +10,15 @@ interface CachedCardData extends CardData {
   fetchedAt: number;
 }
 
-const CARD_CACHE_KEY = "yordam_card_data";
-const CACHE_TTL_MS = 30_000;
+const CARD_CACHE_KEY = "yordam_card_data_v1";
+const CACHE_TTL_MS = 5 * 60_000;
 
+let memoryCache: CachedCardData | null = null;
 let inFlightFetch: Promise<CardData | null> | null = null;
 
-function readRawCache(): CachedCardData | null {
-  if (typeof window === "undefined") return null;
+function parseCachedPayload(raw: string | null): CachedCardData | null {
+  if (!raw) return null;
   try {
-    const raw = window.sessionStorage.getItem(CARD_CACHE_KEY);
-    if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<CachedCardData>;
     if (
       typeof parsed.cardNumber !== "string" &&
@@ -38,8 +37,39 @@ function readRawCache(): CachedCardData | null {
   }
 }
 
+function readRawCache(): CachedCardData | null {
+  if (memoryCache) return memoryCache;
+  if (typeof window === "undefined") return null;
+
+  const fromLocal = (() => {
+    try {
+      return parseCachedPayload(window.localStorage.getItem(CARD_CACHE_KEY));
+    } catch {
+      return null;
+    }
+  })();
+
+  if (fromLocal) {
+    memoryCache = fromLocal;
+    return fromLocal;
+  }
+
+  try {
+    const fromSession = parseCachedPayload(
+      window.sessionStorage.getItem(CARD_CACHE_KEY)
+    );
+    if (fromSession) {
+      memoryCache = fromSession;
+    }
+    return fromSession;
+  } catch {
+    return null;
+  }
+}
+
 /**
- * sessionStorage dan oldindan yuklangan karta ma'lumotini o'qiydi.
+ * Keshdan (xotira, localStorage yoki sessionStorage) oldindan yuklangan
+ * karta ma'lumotini kechikishsiz o'qiydi.
  */
 export function readCachedCardData(): CardData | null {
   const cached = readRawCache();
@@ -56,22 +86,30 @@ function isCardCacheFresh(maxAgeMs = CACHE_TTL_MS): boolean {
   return Date.now() - cached.fetchedAt < maxAgeMs;
 }
 
-function writeCachedCardData(data: CardData): void {
+export function writeCachedCardData(data: CardData): void {
+  const payload: CachedCardData = {
+    cardNumber: data.cardNumber,
+    cardHolderName: data.cardHolderName,
+    fetchedAt: Date.now(),
+  };
+  memoryCache = payload;
+
   if (typeof window === "undefined") return;
+  const serialized = JSON.stringify(payload);
   try {
-    const payload: CachedCardData = {
-      cardNumber: data.cardNumber,
-      cardHolderName: data.cardHolderName,
-      fetchedAt: Date.now(),
-    };
-    window.sessionStorage.setItem(CARD_CACHE_KEY, JSON.stringify(payload));
+    window.localStorage.setItem(CARD_CACHE_KEY, serialized);
   } catch {
-    // sessionStorage ishlamasa ham sahifa ishlashda davom etadi
+    // localStorage cheklangan bo'lsa sessionStorage ga yoziladi
+  }
+  try {
+    window.sessionStorage.setItem(CARD_CACHE_KEY, serialized);
+  } catch {
+    // sessionStorage ishlamasa xotiradagi kesh saqlanib qoladi
   }
 }
 
 /**
- * Backenddan karta ma'lumotini yuklaydi va sessionStorage ga saqlaydi.
+ * Backenddan karta ma'lumotini yuklaydi va keshga saqlaydi.
  * Bir vaqtda bir nechta so'rov ketmasligi uchun in-flight so'rovni ulashadi.
  */
 export async function fetchCardData(options?: {

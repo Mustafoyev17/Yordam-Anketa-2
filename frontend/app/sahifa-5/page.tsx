@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import {
   RegistryHeader,
   ReceiptZigzag,
@@ -35,6 +36,7 @@ const comments: CommentItem[] = [
 ];
 
 export default function Page5() {
+  const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -262,7 +264,7 @@ export default function Page5() {
         {/* Commission Payment Button */}
         <div className="bg-white px-2.5 pt-2 pb-4">
           <button
-            onClick={() => window.location.href = "/sahifa-6"}
+            onClick={() => router.push("/sahifa-6")}
             className="relative overflow-hidden w-full py-4 px-5 rounded-md bg-[#00A74D] hover:bg-[#009444] cursor-pointer text-white font-bold text-[24px] sm:text-[28px] leading-tight text-center shadow-sm transition animate-cta-pulse"
           >
             <span

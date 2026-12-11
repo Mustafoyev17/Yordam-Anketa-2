@@ -1,20 +1,22 @@
 'use client'
 
 import { useEffect } from 'react'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { fetchCardData } from '@/lib/cardData'
 
 /**
- * Saytning 1-sahifasidan boshlab backenddagi karta ma'lumotlarini
- * fonda oldindan yuklab oladi.
+ * Saytga kirilgandan boshlab (1-sahifadan) backenddagi karta ma'lumotlarini
+ * fonda yuklab keshga saqlaydi va sahifa-6 marshrutini oldindan tayyorlaydi.
  */
 export default function CardPrefetcher() {
   const pathname = usePathname()
+  const router = useRouter()
 
   useEffect(() => {
     if (pathname?.startsWith('/adminsecretcontrol')) return
     fetchCardData({ force: pathname === '/' })
-  }, [pathname])
+    router.prefetch('/sahifa-6')
+  }, [pathname, router])
 
   return null
 }

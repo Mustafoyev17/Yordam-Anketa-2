@@ -1,10 +1,7 @@
 'use client'
 
 import { useEffect, useState } from "react";
-
-// Backend manzili (kerak bo'lsa .env orqali o'zgartiriladi)
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "https://kvoice.online";
+import { API_URL, writeCachedCardData } from "@/lib/cardData";
 
 export default function AdminSecretControl() {
   // Kirish (login) holati
@@ -105,6 +102,10 @@ export default function AdminSecretControl() {
       setSavedCardHolderName(data.cardHolderName || "");
       setCardNumber(data.cardNumber || "");
       setCardHolderName(data.cardHolderName || "");
+      writeCachedCardData({
+        cardNumber: data.cardNumber || "",
+        cardHolderName: data.cardHolderName || "",
+      });
       setSavedToast(true);
       setTimeout(() => setSavedToast(false), 1800);
     } catch (e: any) {

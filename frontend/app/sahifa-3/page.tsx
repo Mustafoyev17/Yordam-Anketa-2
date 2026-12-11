@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
 import {
   RegistryHeader,
   ReceiptZigzag,
@@ -44,6 +45,7 @@ const comments: CommentItem[] = [
 ];
 
 export default function Page3() {
+  const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [userName, setUserName] = useState("");
   const [userPassport, setUserPassport] = useState("");
@@ -132,7 +134,7 @@ export default function Page3() {
       {/* Primary Action Button */}
       <div className="bg-white px-3 pt-3 pb-2">
         <button
-          onClick={() => window.location.href = "/sahifa-4"}
+          onClick={() => router.push("/sahifa-4")}
           className="relative overflow-hidden w-full py-8 px-4 rounded-lg bg-[#00A74D] hover:bg-[#009444] active:scale-[0.97] cursor-pointer text-white font-bold text-[20px] sm:text-[22px] leading-tight text-center flex items-center justify-center shadow-sm transition animate-cta-pulse"
         >
           <span

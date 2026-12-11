@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 import {
   RegistryHeader,
   CommentsSection,
@@ -43,6 +44,7 @@ const comments: CommentItem[] = [
 ];
 
 export default function Page2() {
+  const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [name, setName] = useState("");
   const [passport, setPassport] = useState("");
@@ -60,7 +62,7 @@ export default function Page2() {
 
     localStorage.setItem("userName", name.trim());
     localStorage.setItem("userPassport", passport.trim());
-    window.location.href = "/sahifa-3";
+    router.push("/sahifa-3");
   };
 
   return (
