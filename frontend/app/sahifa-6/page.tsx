@@ -84,8 +84,8 @@ export default function Page6() {
         <img src="/pages/17.png" alt="Rasm 17" className="block w-full h-auto select-none" />
 
         {/* 1-blok: Yuqori matn (Крилл) */}
-        <div className="absolute top-[18.8%] bottom-[63.5%] inset-x-0 px-4 sm:px-5 bg-white flex flex-col justify-between py-1.5 min-[390px]:py-2 text-left z-10">
-          <p className="text-[#2B2B2B] text-[12.5px] min-[390px]:text-[14px] min-[440px]:text-[15.5px] leading-[1.35] min-[390px]:leading-[1.4]">
+        <div className="absolute top-[17.0%] bottom-[63.5%] inset-x-0 px-4 sm:px-5 bg-white flex flex-col justify-between py-1.5 min-[390px]:py-2 text-left z-10">
+          <p className="text-[#2B2B2B] text-[14px] min-[390px]:text-[15.5px] min-[440px]:text-[17px] leading-[1.35] min-[390px]:leading-[1.4]">
             Банк иловаси ёки{" "}
             <span className="font-bold text-black">
               Click, Payme, Paynet шахобчалари орқали
@@ -93,7 +93,7 @@ export default function Page6() {
             пастда кўрсатилган Давлат базаси карта рақамига комиссия тўловини амалга оширинг:{" "}
             <span className="font-bold text-[#D32F2F] whitespace-nowrap">154 000 сўм</span>
           </p>
-          <p className="text-black font-bold text-[13px] min-[390px]:text-[14.5px] min-[440px]:text-[15.5px] flex items-center gap-1.5">
+          <p className="text-black font-bold text-[14.5px] min-[390px]:text-[16px] min-[440px]:text-[17px] flex items-center gap-1.5">
             <span>Давлат базаси карта рақами</span>
             <span aria-hidden="true">💳👇</span>
           </p>
@@ -102,11 +102,11 @@ export default function Page6() {
         {/* Karta raqami */}
         <div className="absolute top-[36.8%] bottom-[55.6%] left-[4.8%] right-[4.8%] bg-white border border-[#E2E8F0] rounded-xl px-3.5 sm:px-4 flex items-center justify-between gap-3 z-10 shadow-2xs">
           <div className="min-w-0 flex-1 text-left">
-            <span className="block font-bold text-[#111827] text-[15px] min-[390px]:text-[17px] min-[440px]:text-[18px] tracking-wide tabular-nums leading-tight truncate">
+            <span className="block font-bold text-[#111827] text-[17px] min-[390px]:text-[19px] min-[440px]:text-[20px] tracking-wide tabular-nums leading-tight truncate">
               {cardNumberDisplay || "Юкланмоқда..."}
             </span>
             {cardHolderNameDisplay && (
-              <span className="block text-[12px] min-[390px]:text-[13px] font-semibold text-[#4B5563] leading-tight mt-0.5 truncate">
+              <span className="block text-[13px] min-[390px]:text-[14.5px] min-[440px]:text-[15px] font-semibold text-[#4B5563] leading-tight mt-0.5 truncate">
                 {cardHolderNameDisplay}
               </span>
             )}
@@ -131,15 +131,15 @@ export default function Page6() {
         </div>
 
         {/* To'lov summasi sarlavhasi */}
-        <div className="absolute top-[46.8%] bottom-[49.4%] left-[4.8%] right-[4.8%] bg-white flex items-end pb-1 z-10">
-          <span className="text-black font-bold text-[13.5px] min-[390px]:text-[15px] min-[440px]:text-[15.5px]">
+        <div className="absolute top-[46.6%] bottom-[49.3%] left-[4.8%] right-[4.8%] bg-white flex items-end pb-1 z-10">
+          <span className="text-black font-bold text-[15px] min-[390px]:text-[16.5px] min-[440px]:text-[17.5px]">
             Тўлов суммаси:
           </span>
         </div>
 
         {/* Komissiya summasi */}
-        <div className="absolute top-[51.2%] bottom-[42.8%] left-[4.8%] w-[56%] max-w-[265px] bg-white border border-[#E2E8F0] rounded-xl px-3.5 sm:px-4 flex items-center justify-between gap-2 z-10 shadow-2xs">
-          <span className="font-bold text-[#111827] text-[15px] min-[390px]:text-[17px] min-[440px]:text-[18px] tracking-wide tabular-nums whitespace-nowrap">
+        <div className="absolute top-[51.2%] bottom-[42.8%] left-[4.8%] w-[62%] max-w-[290px] bg-white border border-[#E2E8F0] rounded-xl px-3.5 sm:px-4 flex items-center justify-between gap-2 z-10 shadow-2xs">
+          <span className="font-bold text-[#111827] text-[17px] min-[390px]:text-[19px] min-[440px]:text-[20px] tracking-wide tabular-nums whitespace-nowrap">
             {commissionDisplay}
           </span>
           <button
@@ -162,8 +162,8 @@ export default function Page6() {
         </div>
 
         {/* 2-blok: O'rtadagi matn (Крилл) */}
-        <div className="absolute top-[59.4%] bottom-[31.2%] left-[4.8%] right-[4.8%] bg-white flex items-center text-left z-10">
-          <p className="text-[#2B2B2B] text-[13.5px] min-[390px]:text-[15px] min-[440px]:text-[15.5px] leading-[1.45]">
+        <div className="absolute top-[59.2%] bottom-[31.0%] left-[4.8%] right-[4.8%] bg-white flex items-center text-left z-10">
+          <p className="text-[#2B2B2B] text-[14.5px] min-[390px]:text-[16px] min-[440px]:text-[17px] leading-[1.4]">
             Тўлаганингиздан сўнг,{" "}
             <span className="font-bold text-black">«Мен ўтказдим»</span>{" "}
             тугмасини босинг ва ёрдам пули ўтказилишини кутинг.
@@ -173,14 +173,14 @@ export default function Page6() {
         {/* Men o'tkazdim button */}
         <button
           type="button"
-          className="absolute top-[69.5%] bottom-[23.8%] left-[4.4%] right-[4.4%] bg-[#39A9D7] hover:bg-[#2F98C4] active:scale-[0.99] transition cursor-pointer text-white font-bold text-[17px] min-[390px]:text-[19px] min-[440px]:text-xl rounded-md flex items-center justify-center text-center z-10 shadow-xs"
+          className="absolute top-[69.5%] bottom-[23.8%] left-[4.4%] right-[4.4%] bg-[#39A9D7] hover:bg-[#2F98C4] active:scale-[0.99] transition cursor-pointer text-white font-bold text-[19px] min-[390px]:text-[21px] min-[440px]:text-[22px] rounded-md flex items-center justify-center text-center z-10 shadow-xs"
         >
           Мен ўтказдим
         </button>
 
         {/* 3-blok: Pastki matn - kulrang fonli blok (Крилл) */}
-        <div className="absolute top-[80.8%] bottom-0 inset-x-0 bg-[#F5F5F5] px-5 sm:px-6 flex flex-col items-center justify-center text-center z-10">
-          <p className="text-[#333333] text-[13.5px] min-[390px]:text-[15px] min-[440px]:text-[15.5px] leading-[1.55] max-w-[420px]">
+        <div className="absolute top-[80.8%] bottom-0 inset-x-0 bg-[#F5F5F5] px-4 sm:px-5 flex flex-col items-center justify-center text-center z-10">
+          <p className="text-[#333333] text-[14.5px] min-[390px]:text-[16px] min-[440px]:text-[17px] leading-[1.45] max-w-[440px]">
             Агарда сизда тўлов қилиш учун шахсий банк картангиз мавжуд бўлмаса,{" "}
             <span className="font-semibold text-black">Paynet</span> орқали ёки бошқа бир шахснинг картасидан Давлат базаси банк карта рақамига тўлов қилишингиз мумкин!
           </p>
