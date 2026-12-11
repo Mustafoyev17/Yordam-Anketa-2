@@ -49,6 +49,15 @@ export default function Page2() {
       <div className="relative">
         <img src={images[0] || "/placeholder.svg"} alt="Rasm 5" className="block w-full" />
 
+        <div className="absolute inset-x-0 top-[18.5%] bottom-[72%] z-10 flex flex-col items-center justify-center bg-white px-3 text-center">
+          <p className="text-[19px] min-[390px]:text-[21px] min-[440px]:text-[24px] font-bold leading-snug text-[#1a1a1a]">
+            Ёрдам пулини олиш учун
+          </p>
+          <p className="text-[19px] min-[390px]:text-[21px] min-[440px]:text-[24px] font-bold leading-snug text-[#1a1a1a]">
+            Анкетангизни ✅👈 толдиринг
+          </p>
+        </div>
+
         <div className="absolute inset-x-0 top-[28%] flex flex-col gap-3 px-3">
           <div className="rounded-[24px] border border-white/70 bg-white/80 p-3 shadow-[0_20px_60px_rgba(18,106,144,0.18)] backdrop-blur-xl">
             <input

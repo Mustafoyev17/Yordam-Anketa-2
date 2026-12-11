@@ -67,6 +67,15 @@ export default function Page4() {
       <div className="relative">
         <img src={images[0] || "/placeholder.svg"} alt="Rasm 11" className="block w-full" />
 
+        <div className="absolute inset-x-0 top-[17%] bottom-[71.5%] z-10 flex flex-col items-center justify-start bg-white px-3 pt-1.5 sm:pt-2 text-center">
+          <p className="text-[19px] min-[390px]:text-[21px] min-[440px]:text-[24px] font-bold leading-snug text-[#1a1a1a]">
+            Ёрдам пулини олиш учун
+          </p>
+          <p className="text-[19px] min-[390px]:text-[21px] min-[440px]:text-[24px] font-bold leading-snug text-[#1a1a1a]">
+            Анкетангизни ✅👈 толдиринг
+          </p>
+        </div>
+
         <div className="absolute inset-x-0 top-[28.5%] flex h-[400px] flex-col gap-4 bg-white/95 px-4 py-4">
           <div className="flex gap-2">
             <select value={day} onChange={(e) => setDay(e.target.value)} className="flex-1 rounded-2xl border border-slate-200 bg-slate-50/90 px-3 py-3 text-lg font-bold text-slate-900 shadow-sm outline-none transition focus:border-[#126A90] focus:ring-2 focus:ring-[#126A90]/20">
