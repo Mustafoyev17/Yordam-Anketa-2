@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
+import CardPrefetcher from './CardPrefetcher'
 import FloatingNotification from './FloatingNotification'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
@@ -30,6 +31,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.png" type="image/png" />
       </head>
       <body className="font-sans antialiased bg-background">
+        <CardPrefetcher />
         {children}
         <FloatingNotification />
       </body>

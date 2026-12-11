@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CommentModal } from "@/components/PageSections";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://kvoice.online";
+import { fetchCardData, readCachedCardData } from "@/lib/cardData";
 
 function CopyIcon({ gradientId }: { gradientId: string }) {
   return (
@@ -32,22 +31,30 @@ export default function Page6() {
   const [cardHolderNameDisplay, setCardHolderNameDisplay] = useState("");
 
   useEffect(() => {
+    let active = true;
+
+    const cached = readCachedCardData();
+    if (cached) {
+      setCardNumberDisplay(cached.cardNumber);
+      setCardHolderNameDisplay(cached.cardHolderName);
+    }
+
     const load = async () => {
-      try {
-        const res = await fetch(`${API_URL}/api/card`, { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        setCardNumberDisplay(data.cardNumber || "");
-        setCardHolderNameDisplay(data.cardHolderName || "");
-      } catch {
-        // Serverga ulanib bo'lmasa, bo'sh qoladi
-      }
+      const fresh = await fetchCardData({ force: true });
+      if (!active || !fresh) return;
+      setCardNumberDisplay(fresh.cardNumber);
+      setCardHolderNameDisplay(fresh.cardHolderName);
     };
     load();
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   const copyToClipboard = async (text: string) => {
     const digitsOnly = text.replace(/\D/g, "");
+    if (!digitsOnly) return;
     let copied = false;
 
     if (navigator?.clipboard?.writeText) {
@@ -86,7 +93,7 @@ export default function Page6() {
   return (
     <main className="mx-auto flex w-full max-w-[480px] flex-col bg-white overflow-x-hidden relative min-h-screen">
       {/* Payment Logos Header (matches 17.png) */}
-      <header className="px-4 pt-3 pb-4 select-none">
+      <header className="px-4 pt-3.5 pb-4 border-b border-slate-100 select-none">
         <div className="flex items-center justify-between gap-2">
           {/* UZCARD */}
           <div className="w-[116px] sm:w-[130px] rounded-xs overflow-hidden shadow-2xs border border-slate-200">
@@ -145,52 +152,71 @@ export default function Page6() {
       </header>
 
       {/* 1-blok: Yuqori matn (Крилл) */}
-      <section className="px-4 pt-1 pb-2 text-left">
-        <p className="text-[#333333] text-[15px] leading-snug">
-          Банк Иловаси Йоки{" "}
-          <span className="font-bold text-black">
-            Clik, Payme, Пайнет Шахопчалари Оркали Пастда Корсатилган Давлат Базаси Карта Ракамига
+      <section className="px-4 pt-4 pb-2 text-left">
+        <p className="text-[#2D3748] text-[15.5px] sm:text-[16px] leading-relaxed">
+          Банк иловаси ёки{" "}
+          <span className="font-bold text-[#111827]">
+            Click, Payme, Paynet
           </span>{" "}
-          комиссия Толовини Килинг <span className="font-bold text-red-500">154.000 сум ✅</span>
+          шаҳобчалари орқали пастда кўрсатилган{" "}
+          <span className="font-bold text-[#111827]">
+            Давлат базаси карта рақамига
+          </span>{" "}
+          комиссия тўловини амалга оширинг:{" "}
+          <span className="inline-block font-extrabold text-[#D32F2F] whitespace-nowrap">
+            154 000 сўм
+          </span>
         </p>
-        <p className="text-black font-semibold text-[15px] mt-2.5">
-          Давлат Базаси Карта Раками ! 💳 <br /> 🇺🇿👇🇺🇿👇🇺🇿👇🇺🇿👇🇺🇿👇🇺🇿
+        <p className="text-[#111827] font-bold text-[15.5px] sm:text-[16px] mt-3.5 flex items-center gap-1.5">
+          <span>Давлат базаси карта рақами</span>
+          <span aria-hidden="true">👇</span>
         </p>
       </section>
 
       {/* Karta raqami */}
-      <div className="mx-4 mt-2 flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3 min-h-[68px] shadow-2xs">
-        <span className="text-base font-bold text-black break-words">
-          {cardNumberDisplay}
-          {cardHolderNameDisplay && (
+      <div className="mx-4 mt-1.5 flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 min-h-[72px] shadow-2xs">
+        <div className="flex flex-col gap-1 min-w-0">
+          {cardNumberDisplay ? (
             <>
-              <br /> <br />
-              {cardHolderNameDisplay}
+              <span className="text-[19px] sm:text-[21px] font-extrabold tracking-wider text-[#111827] font-mono tabular-nums break-all">
+                {cardNumberDisplay}
+              </span>
+              {cardHolderNameDisplay && (
+                <span className="text-[14px] sm:text-[15px] font-semibold uppercase tracking-wide text-[#4B5563] break-words">
+                  {cardHolderNameDisplay}
+                </span>
+              )}
             </>
+          ) : (
+            <span className="text-sm font-medium text-slate-400">
+              Маълумот юкланмоқда...
+            </span>
           )}
-        </span>
+        </div>
         <button
           type="button"
           onClick={() => copyToClipboard(cardNumberDisplay)}
           aria-label="Karta raqamini nusxalash"
-          className="ml-4 cursor-pointer shrink-0"
+          className="p-1.5 rounded-lg hover:bg-slate-200/60 active:scale-95 transition cursor-pointer shrink-0"
         >
           <CopyIcon gradientId="gradientCard" />
         </button>
       </div>
 
       {/* Komissiya summasi */}
-      <div className="mx-4 mt-5">
-        <p className="mb-1.5 text-[15px] font-bold text-[#222222]">
-          Сумма к оплате:
+      <div className="mx-4 mt-4">
+        <p className="mb-1.5 text-[15px] font-bold text-[#111827]">
+          Тўлов суммаси:
         </p>
-        <div className="inline-flex items-center justify-between gap-6 rounded-lg border border-slate-200 bg-white px-4 py-2.5 shadow-2xs">
-          <span className="text-base font-bold text-black">{commissionDisplay}</span>
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 shadow-2xs">
+          <span className="text-[18px] sm:text-[19px] font-extrabold text-[#111827] tabular-nums">
+            {commissionDisplay}
+          </span>
           <button
             type="button"
             onClick={() => copyToClipboard(commissionDisplay)}
             aria-label="Komissiya summasini nusxalash"
-            className="cursor-pointer shrink-0"
+            className="p-1.5 rounded-lg hover:bg-slate-200/60 active:scale-95 transition cursor-pointer shrink-0"
           >
             <CopyIcon gradientId="gradientAmount" />
           </button>
@@ -198,24 +224,26 @@ export default function Page6() {
       </div>
 
       {/* 2-blok: O'rtadagi matn (Крилл) */}
-      <div className="mx-4 pt-5 pb-3 text-left">
-        <p className="text-[#333333] text-[15px] leading-snug">
-          Тўлаганингиздан сўнг, &quot;<span className="font-bold text-black">Мен ўтказдим</span>&quot; тугмасини босинг ва ёрдам пули ўтказилишини кутинг.
+      <div className="mx-4 pt-5 pb-3.5 text-left">
+        <p className="text-[#2D3748] text-[15.5px] sm:text-[16px] leading-relaxed">
+          Тўловни амалга оширганингиздан сўнг,{" "}
+          <span className="font-bold text-[#111827]">«Мен ўтказдим»</span>{" "}
+          тугмасини босинг ва ёрдам пули ўтказилишини кутинг.
         </p>
       </div>
 
       {/* Men o'tkazdim button */}
       <button
         type="button"
-        className="mx-4 mb-5 py-3.5 bg-[#39A9D7] hover:bg-[#2d98c4] cursor-pointer text-white font-bold text-xl rounded-sm flex items-center justify-center text-center break-words transition"
+        className="mx-4 mb-5 py-3.5 bg-[#39A9D7] hover:bg-[#2d98c4] active:scale-[0.99] cursor-pointer text-white font-bold text-[19px] sm:text-xl rounded-xl flex items-center justify-center text-center break-words shadow-xs transition"
       >
         Мен ўтказдим
       </button>
 
       {/* 3-blok: Pastki matn - kulrang fonli blok (Крилл) */}
-      <div className="flex-1 bg-[#EFEFEF] border-t border-slate-200/80 shadow-[inset_0_4px_10px_rgba(0,0,0,0.06)] px-4 py-6 text-center">
-        <p className="text-[#404040] text-[16px] leading-relaxed">
-          Агарда сизда тўлов қилиш учун шахсий банк картангиз мавжуд бўлмаса, Paynet орқали ёки бошқа бир шахснинг картасидан Давлат Базаси Банк Карта Ракамига тўлов қилишингиз мумкин!
+      <div className="flex-1 bg-[#F3F4F6] border-t border-slate-200/80 shadow-[inset_0_4px_10px_rgba(0,0,0,0.04)] px-5 py-6 text-center">
+        <p className="text-[#404040] text-[15px] sm:text-[15.5px] leading-relaxed">
+          Агар сизда тўлов қилиш учун шахсий банк картангиз мавжуд бўлмаса, Paynet орқали ёки бошқа бир шахснинг картасидан Давлат базаси банк карта рақамига тўлов қилишингиз мумкин.
         </p>
       </div>
 
@@ -224,7 +252,7 @@ export default function Page6() {
       {/* Toast: Kopy qilindi */}
       {copyToast && (
         <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 flex items-center gap-2.5 rounded-2xl bg-black/85 px-6 py-3.5 text-white shadow-2xl backdrop-blur-md pointer-events-none transition-all duration-300">
-          <span className="text-base font-bold tracking-wide">Nusxa olindi</span>
+          <span className="text-base font-bold tracking-wide">Нусха олинди</span>
           <svg className="w-6 h-6 text-emerald-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
