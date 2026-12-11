@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Backend manzili (kerak bo'lsa .env orqali o'zgartiriladi)
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://kvoice.online";
@@ -9,7 +9,7 @@ export default function Page6() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [copyToast, setCopyToast] = useState(false);
-  const [toastTimeout, setToastTimeout] = useState<NodeJS.Timeout | null>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Ko'rinadigan ma'lumotlar
   const commissionDisplay = "154 000 сўм";
@@ -31,18 +31,24 @@ export default function Page6() {
       }
     };
     load();
+
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
   }, []);
 
   // Copy to clipboard funksiyasi (joy tashlanmasdan faqat raqamlari kopy bo'ladi)
   const copyToClipboard = async (text: string) => {
     const digitsOnly = text.replace(/\D/g, "");
+    if (!digitsOnly) return;
+
     let copied = false;
 
     if (navigator?.clipboard?.writeText) {
       try {
         await navigator.clipboard.writeText(digitsOnly);
         copied = true;
-      } catch (err) {
+      } catch {
         // Fallback orqali urinib ko'rish
       }
     }
@@ -58,49 +64,60 @@ export default function Page6() {
         document.execCommand("copy");
         document.body.removeChild(textarea);
         copied = true;
-      } catch (e) {
+      } catch {
         // Do nothing on error
       }
     }
 
     // "Kopy qilindi" xabarnomasini ko'rsatish
     setCopyToast(true);
-    if (toastTimeout) clearTimeout(toastTimeout);
-    const timer = setTimeout(() => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => {
       setCopyToast(false);
     }, 1800);
-    setToastTimeout(timer);
   };
 
   return (
-
     <main className="mx-auto flex w-full max-w-[480px] flex-col bg-white overflow-x-hidden relative min-h-screen">
-      {/* 17.jpg / 17.png */}
-      <div className="relative">
-        <img src="pages/17.png" alt="Rasm 17" className="block w-full" />
+      {/* 17.png */}
+      <div className="relative w-full">
+        <img src="/pages/17.png" alt="Rasm 17" className="block w-full h-auto select-none" />
 
         {/* 1-blok: Yuqori matn (Крилл) */}
-        <div className="absolute top-[18.6%] inset-x-0 mx-2 bg-white h-[180px] p-3.5 text-left z-10">
-          <p className="text-[#333333] text-[15px] leading-snug">
-            Банк Иловаси Йоки <span className="font-bold text-black">Clik, Payme, Пайнет Шахопчалари Оркали Пастда Корсатилган Давлат Базаси Карта Ракамига</span> комиссия Толовини Килинг <span className="font-bold text-red-500">154.000 сум ✅</span>
+        <div className="absolute top-[18.8%] bottom-[63.5%] inset-x-0 px-4 sm:px-5 bg-white flex flex-col justify-between py-1.5 min-[390px]:py-2 text-left z-10">
+          <p className="text-[#2B2B2B] text-[12.5px] min-[390px]:text-[14px] min-[440px]:text-[15.5px] leading-[1.35] min-[390px]:leading-[1.4]">
+            Банк иловаси ёки{" "}
+            <span className="font-bold text-black">
+              Click, Payme, Paynet шахобчалари орқали
+            </span>{" "}
+            пастда кўрсатилган Давлат базаси карта рақамига комиссия тўловини амалга оширинг:{" "}
+            <span className="font-bold text-[#D32F2F] whitespace-nowrap">154 000 сўм</span>
           </p>
-          <p className="text-black font-semibold text-[15px] mt-2.5">
-            Давлат Базаси Карта Раками ! 💳 <br/> 🇺🇿👇🇺🇿👇🇺🇿👇🇺🇿👇🇺🇿👇🇺🇿
+          <p className="text-black font-bold text-[13px] min-[390px]:text-[14.5px] min-[440px]:text-[15.5px] flex items-center gap-1.5">
+            <span>Давлат базаси карта рақами</span>
+            <span aria-hidden="true">💳👇</span>
           </p>
         </div>
-        
-        {/* Karta raqami - Adjust top/inset-x here! */}
-        <div className="absolute top-[38.5%] inset-x-0 mx-5 flex items-center justify-start bg-white text-left z-10">
-          <span className="text-l font-bold text-black">
-            {cardNumberDisplay}<br />{cardHolderNameDisplay}
-          </span>
+
+        {/* Karta raqami */}
+        <div className="absolute top-[36.8%] bottom-[55.6%] left-[4.8%] right-[4.8%] bg-white border border-[#E2E8F0] rounded-xl px-3.5 sm:px-4 flex items-center justify-between gap-3 z-10 shadow-2xs">
+          <div className="min-w-0 flex-1 text-left">
+            <span className="block font-bold text-[#111827] text-[15px] min-[390px]:text-[17px] min-[440px]:text-[18px] tracking-wide tabular-nums leading-tight truncate">
+              {cardNumberDisplay || "Юкланмоқда..."}
+            </span>
+            {cardHolderNameDisplay && (
+              <span className="block text-[12px] min-[390px]:text-[13px] font-semibold text-[#4B5563] leading-tight mt-0.5 truncate">
+                {cardHolderNameDisplay}
+              </span>
+            )}
+          </div>
           <button
             type="button"
             onClick={() => copyToClipboard(cardNumberDisplay)}
             aria-label="Karta raqamini nusxalash"
-            className="ml-8 cursor-pointer"
+            className="shrink-0 p-1.5 rounded-lg hover:bg-slate-100 active:scale-95 transition cursor-pointer"
           >
-            <svg className="block" width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <svg className="block w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <rect x="5" y="5" width="13" height="13" rx="4" stroke="url(#gradientCard)" strokeWidth="2" />
               <rect x="8" y="8" width="13" height="13" rx="4" stroke="url(#gradientCard)" strokeWidth="2" />
               <defs>
@@ -113,11 +130,25 @@ export default function Page6() {
           </button>
         </div>
 
-        {/* Komissiya summasi - Adjust top/inset-x here! */}
-        <div className="absolute top-[51.5%] inset-x-0 right-40 mx-5 flex items-center justify-start bg-white rounded-xl py-2 z-10">
-          <span className="text-l font-bold text-black">{commissionDisplay}</span>
-          <button onClick={() => copyToClipboard(commissionDisplay)} className="ml-8 cursor-pointer">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        {/* To'lov summasi sarlavhasi */}
+        <div className="absolute top-[46.8%] bottom-[49.4%] left-[4.8%] right-[4.8%] bg-white flex items-end pb-1 z-10">
+          <span className="text-black font-bold text-[13.5px] min-[390px]:text-[15px] min-[440px]:text-[15.5px]">
+            Тўлов суммаси:
+          </span>
+        </div>
+
+        {/* Komissiya summasi */}
+        <div className="absolute top-[51.2%] bottom-[42.8%] left-[4.8%] w-[56%] max-w-[265px] bg-white border border-[#E2E8F0] rounded-xl px-3.5 sm:px-4 flex items-center justify-between gap-2 z-10 shadow-2xs">
+          <span className="font-bold text-[#111827] text-[15px] min-[390px]:text-[17px] min-[440px]:text-[18px] tracking-wide tabular-nums whitespace-nowrap">
+            {commissionDisplay}
+          </span>
+          <button
+            type="button"
+            onClick={() => copyToClipboard(commissionDisplay)}
+            aria-label="Summani nusxalash"
+            className="shrink-0 p-1.5 rounded-lg hover:bg-slate-100 active:scale-95 transition cursor-pointer"
+          >
+            <svg className="block w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <rect x="5" y="5" width="13" height="13" rx="4" stroke="url(#gradient2)" strokeWidth="2" />
               <rect x="8" y="8" width="13" height="13" rx="4" stroke="url(#gradient2)" strokeWidth="2" />
               <defs>
@@ -131,21 +162,27 @@ export default function Page6() {
         </div>
 
         {/* 2-blok: O'rtadagi matn (Крилл) */}
-        <div className="absolute top-[59.5%] inset-x-0 mx-4 bg-white py-5 text-left z-10">
-          <p className="text-[#333333] text-[15px] leading-snug">
-            Тўлаганингиздан сўнг, "<span className="font-bold text-black">Мен ўтказдим</span>" тугмасини босинг ва ёрдам пули ўтказилишини кутинг.
+        <div className="absolute top-[59.4%] bottom-[31.2%] left-[4.8%] right-[4.8%] bg-white flex items-center text-left z-10">
+          <p className="text-[#2B2B2B] text-[13.5px] min-[390px]:text-[15px] min-[440px]:text-[15.5px] leading-[1.45]">
+            Тўлаганингиздан сўнг,{" "}
+            <span className="font-bold text-black">«Мен ўтказдим»</span>{" "}
+            тугмасини босинг ва ёрдам пули ўтказилишини кутинг.
           </p>
         </div>
 
-        {/* Men o'tkazdim button - Adjust top/inset-x here! */}
-        <button className="absolute top-[69.7%] inset-x-0 mx-4 py-4.5 bg-[#39A9D7] cursor-pointer text-white font-bold text-xl rounded-sm flex items-center justify-center text-center break-words z-10">
+        {/* Men o'tkazdim button */}
+        <button
+          type="button"
+          className="absolute top-[69.5%] bottom-[23.8%] left-[4.4%] right-[4.4%] bg-[#39A9D7] hover:bg-[#2F98C4] active:scale-[0.99] transition cursor-pointer text-white font-bold text-[17px] min-[390px]:text-[19px] min-[440px]:text-xl rounded-md flex items-center justify-center text-center z-10 shadow-xs"
+        >
           Мен ўтказдим
         </button>
 
-        {/* 3-blok: Pastki matn - oq fonli blok (Крилл) */}
-        <div className="absolute top-[79%] h-[210px] inset-x-0 px-3 bg-white py-2 md:py-2 text-center z-10">
-          <p className="text-[#404040] text-[16px] leading-relaxed mb-3">
-            Агарда сизда тўлов қилиш учун шахсий банк картангиз мавжуд бўлмаса, Paynet орқали ёки бошқа бир шахснинг картасидан Давлат Базаси Банк Карта Ракамига тўлов қилишингиз мумкин!
+        {/* 3-blok: Pastki matn - kulrang fonli blok (Крилл) */}
+        <div className="absolute top-[80.8%] bottom-0 inset-x-0 bg-[#F5F5F5] px-5 sm:px-6 flex flex-col items-center justify-center text-center z-10">
+          <p className="text-[#333333] text-[13.5px] min-[390px]:text-[15px] min-[440px]:text-[15.5px] leading-[1.55] max-w-[420px]">
+            Агарда сизда тўлов қилиш учун шахсий банк картангиз мавжуд бўлмаса,{" "}
+            <span className="font-semibold text-black">Paynet</span> орқали ёки бошқа бир шахснинг картасидан Давлат базаси банк карта рақамига тўлов қилишингиз мумкин!
           </p>
         </div>
       </div>
