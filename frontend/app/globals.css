@@ -149,6 +149,33 @@
   }
 }
 
+@keyframes pulse-scale-enhanced {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
 .animate-pulse-scale {
-  animation: pulse-scale 2s ease-in-out infinite;
+  animation: pulse-scale 2.5s ease-in-out infinite;
+}
+
+.animate-pulse-scale-enhanced {
+  animation: pulse-scale-enhanced 1.5s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform, box-shadow;
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.animate-pulse-scale-enhanced:hover {
+  filter: brightness(0.95);
+  animation-duration: 1.2s;
+}
+
+.animate-pulse-scale-enhanced:active {
+  transform: scale(1) !important;
+  filter: brightness(1);
+  animation: none;
 }
