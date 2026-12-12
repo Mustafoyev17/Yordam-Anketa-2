@@ -72,7 +72,7 @@ export default function Page4() {
             Ёрдам пулини олиш учун
           </p>
           <p className="text-[19px] min-[390px]:text-[21px] min-[440px]:text-[24px] font-bold leading-snug text-[#1a1a1a]">
-            Анкетангизни ✅👈 толдиринг
+            Анкетангизни толдиринг
           </p>
         </div>
 
