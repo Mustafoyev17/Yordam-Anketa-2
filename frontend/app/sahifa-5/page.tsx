@@ -186,8 +186,8 @@ export default function Page5() {
         </div>
 
         {/* 7. Комиссия тўловини амалга ошириш - Adjust top/inset-x here! */}
-        <button onClick={() => window.location.href = "/sahifa-6"} className="absolute inset-x-0 top-[42.3%] mx-3 py-13 cursor-pointer bg-[#00A74D]/0 text-white font-bold text-2xl px-8 flex items-center justify-center text-center break-words">
-        </button>
+        <button onClick={() => window.location.href = "/sahifa-6"} className="animate-pulse-scale-enhanced absolute rounded-[8px] top-[42%] mx-2.5 py-6 cursor-pointer bg-[#00A74D] text-white font-bold text-2xl px-8.5 flex items-center justify-center text-center break-words">
+        Комиссия тўловини амалга ошириш</button>
         
       </div>
       
