@@ -28,32 +28,32 @@ const steps = [
 const comments: CommentItem[] = [
   {
     name: "Сарвар Суюнов",
-    text: "Assalomu alaykum, ishongim kemayapdi rost ekan katta roxmat kartamga tashab berishdi katta roxmat Allah rozi bo’lsin 🙏",
+    text: "Assalomu alaykum, ishongim kemayapdi rost ekan katta raxmat kartamga tashab berishdi katta raxmat Allah rozi bo’lsin 🙏",
     time: "26 сек. назад",
   },
   {
     name: "Мафтуна Ерниязова",
-    text: "Призидентимизга Шавкат Мирзаёвга катта розмат умрлари узок болишсин",
+    text: "Призидентимизга Шавкат Мирзаёвга катта рaxмат умрлари узок болишсин",
     time: "21 сек. назад",
   },
   {
     name: "Бобур Шукуров",
-    text: "Рохмат мен олдим 6.700.000 сом картамга утказиб беришди",
+    text: "Рaхмат мен олдим 6.700.000 сом картамга утказиб беришди",
     time: "3 сек. назад",
   },
   {
     name: "Aziza Nurmetova",
-    text: "Салом хаммага 154.000 НДС учун толав килиб коркандим хамаси рохмат экан 6.700.000 сом ташаб беришди картамга катта рохмат",
+    text: "Салом хаммага 154.000 НДС учун толав килиб коркандим хамаси рост экан 6.700.000 сом ташаб беришди картамга катта рахмат",
     time: "12 сек. назад",
   },
   {
     name: "Дурдона Бектурдиева",
-    text: "Салом хаммага 154 минг комиссия НДС толавини амалга ошириб ёрдам пулини олдим 6.700.000 млн катта рохмат хаммаси ишончли экан",
+    text: "Салом хаммага 154 минг комиссия НДС толавини амалга ошириб ёрдам пулини олдим 6.700.000 млн катта рахмат хаммаси ишончли экан",
     time: "14 сек. назад",
   },
   {
     name: "Темурбек Мансуров",
-    text: "Gap yo’q lekin 100% rost ekan kin Ishonmasa manga yozsin ko’rsataman chekni",
+    text: "Gap yo’q lekin 100% rost ekan kim Ishonmasa manga yozsin ko’rsataman chekni",
     time: "28 сек. назад",
   },
 ];
@@ -105,7 +105,7 @@ export default function Page1() {
         <section className="relative w-full rounded-xl overflow-hidden shadow-[0_4px_14px_rgba(0,0,0,0.18)] bg-black select-none">
           <img
             src="/pages/1-video.jpg"
-            alt="Prizident qarori"
+            alt="Президент карори"
             className="block w-full h-auto"
           />
         </section>
