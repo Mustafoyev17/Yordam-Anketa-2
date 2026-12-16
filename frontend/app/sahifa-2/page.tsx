@@ -76,7 +76,7 @@ export default function Page2() {
             <h2 className="text-center text-[22px] sm:text-[25px] font-bold text-[#222222] leading-snug mb-6">
               Ёрдам пулини олиш учун
               <br />
-              акетангизни толдиринг
+              Акетангизни толдиринг
             </h2>
 
             <div className="flex flex-col gap-3">
