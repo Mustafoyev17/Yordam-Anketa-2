@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ijtimoiy himoya yagona restori</title>
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Geist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="page-main">
+    <div class="rel-box">
+      <img src="pages/11.png" alt="Rasm 11" class="page-img" />
+
+      <div class="page4-title-overlay">
+        <p class="overlay-heading">Ёрдам пулини олиш учун</p>
+        <p class="overlay-heading">Анкетангизни толдиринг</p>
+      </div>
+
+      <div class="page4-form-overlay">
+        <div class="dob-row">
+          <select id="daySelect" class="form-select select-flex-1"></select>
+          <select id="monthSelect" class="form-select select-flex-12">
+            <option>Январь</option>
+            <option>Февраль</option>
+            <option>Март</option>
+            <option>Апрель</option>
+            <option>Май</option>
+            <option>Июнь</option>
+            <option>Июль</option>
+            <option>Август</option>
+            <option>Сентябрь</option>
+            <option>Октябрь</option>
+            <option>Ноябрь</option>
+            <option>Декабрь</option>
+          </select>
+          <select id="yearSelect" class="form-select select-flex-1"></select>
+        </div>
+
+        <select id="genderSelect" class="form-select">
+          <option>Эркак</option>
+          <option>Аёл</option>
+        </select>
+
+        <select id="regionSelect" class="form-select">
+          <option value="">Худудни белгиланг</option>
+          <option>Тошкент вилояти</option>
+          <option>Тошкент шаҳри</option>
+          <option>Андижон вилояти</option>
+          <option>Бухоро вилояти</option>
+          <option>Жиззах вилояти</option>
+          <option>Қашқадарё вилояти</option>
+          <option>Наманган вилояти</option>
+          <option>Навоий вилояти</option>
+          <option>Самарқанд вилояти</option>
+          <option>Сурхондарё вилояти</option>
+          <option>Сирдарё вилояти</option>
+          <option>Фарғона вилояти</option>
+          <option>Хоразм вилояти</option>
+          <option>Қорақалпогистон Республикаси</option>
+        </select>
+
+        <div class="card-box">
+          <p class="card-box-label">Карта Ракамингизни Киритинг ⏬️⏬️⏬️ </p>
+          <input
+            id="cardInput"
+            type="text"
+            inputmode="numeric"
+            placeholder="0000 0000 0000 0000"
+            class="card-input"
+          />
+        </div>
+      </div>
+
+      <button id="submitBtn" type="button" disabled class="page4-submit-btn">
+        Анкетани жонатиш ва пулни картага отказиб олиш
+      </button>
+    </div>
+
+    <img src="pages/12.jpg" alt="Rasm 12" class="page-img" />
+
+    <div class="rel-box">
+      <img src="pages/13.png" alt="Rasm 13" class="page-img" />
+      <button type="button" class="comment-trigger-overlay js-open-comment-modal"></button>
+    </div>
+
+    <!-- Modal -->
+    <div id="commentModal" class="modal-backdrop hidden">
+      <div class="modal-box">
+        <div class="modal-header">
+          <span class="modal-pen">🖊</span>
+          <h2 class="modal-title">комментария ёзиш!</h2>
+        </div>
+        <textarea class="modal-textarea" placeholder="Комментарияни ёзинг..."></textarea>
+        <div class="modal-actions">
+          <button type="button" class="modal-btn-send js-close-comment-modal">жонатиш</button>
+          <button type="button" class="modal-btn-cancel js-close-comment-modal">Бекор килиш</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/cardCache.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    (function () {
+      var daySelect = document.getElementById("daySelect");
+      var monthSelect = document.getElementById("monthSelect");
+      var yearSelect = document.getElementById("yearSelect");
+      var genderSelect = document.getElementById("genderSelect");
+      var regionSelect = document.getElementById("regionSelect");
+      var cardInput = document.getElementById("cardInput");
+      var submitBtn = document.getElementById("submitBtn");
+
+      for (var d = 1; d <= 31; d++) {
+        var optDay = document.createElement("option");
+        optDay.textContent = String(d).padStart(2, "0");
+        daySelect.appendChild(optDay);
+      }
+      daySelect.value = "01";
+
+      for (var i = 0; i < 100; i++) {
+        var yr = String(2008 - i);
+        var optYear = document.createElement("option");
+        optYear.textContent = yr;
+        yearSelect.appendChild(optYear);
+      }
+      yearSelect.value = "2001";
+
+      function formatCardNumber(value) {
+        var digits = value.replace(/\D/g, "").slice(0, 16);
+        return digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+      }
+
+      function validate() {
+        var isRegionValid = regionSelect.value !== "";
+        var isCardValid = cardInput.value.replace(/\s/g, "").length === 16;
+        var isFormValid = isRegionValid && isCardValid;
+
+        submitBtn.disabled = !isFormValid;
+        if (isFormValid) {
+          submitBtn.classList.add("animate-pulse-scale-108");
+        } else {
+          submitBtn.classList.remove("animate-pulse-scale-108");
+        }
+        return isFormValid;
+      }
+
+      regionSelect.addEventListener("change", validate);
+
+      cardInput.addEventListener("input", function (e) {
+        e.target.value = formatCardNumber(e.target.value);
+        validate();
+      });
+
+      submitBtn.addEventListener("click", function () {
+        if (!validate()) return;
+        localStorage.setItem("formDay", daySelect.value);
+        localStorage.setItem("formMonth", monthSelect.value);
+        localStorage.setItem("formYear", yearSelect.value);
+        localStorage.setItem("formGender", genderSelect.value);
+        localStorage.setItem("formRegion", regionSelect.value);
+        localStorage.setItem("formCardNumber", cardInput.value.replace(/\s/g, ""));
+        window.location.href = "sahifa-5.html";
+      });
+
+      validate();
+    })();
+  </script>
+</body>
+</html>

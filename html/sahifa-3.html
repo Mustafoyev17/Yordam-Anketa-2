@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ijtimoiy himoya yagona restori</title>
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Geist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="page-main bg-white">
+    <!-- 8.png -->
+    <div class="rel-box">
+      <img src="pages/8.png" alt="Rasm 8" class="page-img" />
+      <!-- Overlay for name and passport -->
+      <div class="page3-receipt-overlay">
+        <span id="receiptUserName" class="page3-user-name"></span>
+        <span id="receiptUserPassport" class="page3-user-passport"></span>
+      </div>
+    </div>
+
+    <div class="page3-ripple-wrap">
+      <!-- Ripple layers -->
+      <div class="page3-ripple-layer animate-ripple"></div>
+      <div class="page3-ripple-layer"></div>
+      <div class="page3-ripple-layer"></div>
+      <!-- Actual button -->
+      <a href="sahifa-4.html" class="page3-transfer-btn">
+        <span class="page3-arrow">⤴</span>
+        Пулни утказищ
+      </a>
+    </div>
+
+    <!-- 9.png -->
+    <img src="pages/9.png" alt="Rasm 9" class="page-img" />
+
+    <!-- 10.jpg -->
+    <div class="rel-box">
+      <img src="pages/10.jpg" alt="Rasm 10" class="page-img" />
+      <button type="button" class="comment-trigger-overlay js-open-comment-modal"></button>
+    </div>
+
+    <!-- Modal -->
+    <div id="commentModal" class="modal-backdrop hidden">
+      <div class="modal-box">
+        <div class="modal-header">
+          <span class="modal-pen">🖊</span>
+          <h2 class="modal-title">комментария ёзиш!</h2>
+        </div>
+        <textarea class="modal-textarea" placeholder="Комментарияни ёзинг..."></textarea>
+        <div class="modal-actions">
+          <button type="button" class="modal-btn-send js-close-comment-modal">жонатиш</button>
+          <button type="button" class="modal-btn-cancel js-close-comment-modal">Бекор килиш</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/cardCache.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    (function () {
+      var nameEl = document.getElementById("receiptUserName");
+      var passportEl = document.getElementById("receiptUserPassport");
+      if (nameEl) nameEl.textContent = localStorage.getItem("userName") || "";
+      if (passportEl) passportEl.textContent = localStorage.getItem("userPassport") || "";
+    })();
+  </script>
+</body>
+</html>

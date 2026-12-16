@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ijtimoiy himoya yagona restori</title>
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Geist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="page-main">
+    <!-- 1.jpg -->
+    <img src="pages/1.jpg" alt="Rasm 1" class="page-img" />
+
+    <!-- 2.png with button pinned to its bottom -->
+    <div class="rel-box">
+      <img src="pages/2.png" alt="Rasm 2" class="page-img" />
+      <a
+        href="sahifa-2.html"
+        aria-label="2-sahifaga o'tish"
+        class="page1-cta animate-pulse-scale-108"
+      >
+        Ёрдам пули учун анкета толдириш
+      </a>
+    </div>
+
+    <!-- 3.png -->
+    <img src="pages/3.png" alt="Rasm 3" class="page-img" />
+
+    <!-- 4.png -->
+    <div class="rel-box">
+      <img src="pages/4.png" alt="Rasm 4" class="page-img" />
+      <button type="button" class="comment-trigger-overlay js-open-comment-modal"></button>
+    </div>
+
+    <!-- Modal -->
+    <div id="commentModal" class="modal-backdrop hidden">
+      <div class="modal-box">
+        <div class="modal-header">
+          <span class="modal-pen">🖊</span>
+          <h2 class="modal-title">комментария ёзиш!</h2>
+        </div>
+        <textarea class="modal-textarea" placeholder="Комментарияни ёзинг..."></textarea>
+        <div class="modal-actions">
+          <button type="button" class="modal-btn-send js-close-comment-modal">жонатиш</button>
+          <button type="button" class="modal-btn-cancel js-close-comment-modal">Бекор килиш</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/cardCache.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>

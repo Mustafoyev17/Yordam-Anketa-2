@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ijtimoiy himoya yagona restori</title>
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Geist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="page-main bg-white min-h-screen">
+    <!-- 17.png -->
+    <div class="rel-box-full">
+      <img src="pages/17.png" alt="Rasm 17" class="page-img-auto" />
+
+      <!-- 1-blok: Yuqori matn (Крилл) -->
+      <div class="p6-top-block">
+        <p class="p6-instruction">
+          Банк иловаси ёки
+          <span class="p6-bold-black">Click, Payme, Paynet шахобчалари орқали</span>
+          пастда кўрсатилган Давлат базаси карта рақамига комиссия тўловини амалга оширинг:
+          <span class="p6-amount-red">154 000 сўм</span>
+        </p>
+        <p class="p6-card-label">
+          <span>Давлат базаси карта рақами</span>
+          <span aria-hidden="true">💳👇</span>
+        </p>
+      </div>
+
+      <!-- Karta raqami -->
+      <div class="p6-card-box">
+        <div class="p6-card-info">
+          <span id="cardNumberDisplay" class="p6-card-num"></span>
+          <span id="cardHolderDisplay" class="p6-card-holder hidden"></span>
+        </div>
+        <button
+          id="copyCardBtn"
+          type="button"
+          aria-label="Karta raqamini nusxalash"
+          class="p6-copy-btn"
+        >
+          <svg class="p6-copy-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="5" y="5" width="13" height="13" rx="4" stroke="url(#gradientCard)" stroke-width="2" />
+            <rect x="8" y="8" width="13" height="13" rx="4" stroke="url(#gradientCard)" stroke-width="2" />
+            <defs>
+              <linearGradient id="gradientCard" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7CEEFF" />
+                <stop offset="1" stop-color="#6F98FF" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </button>
+      </div>
+
+      <!-- To'lov summasi sarlavhasi -->
+      <div class="p6-sum-heading-wrap">
+        <span class="p6-sum-heading">Тўлов суммаси:</span>
+      </div>
+
+      <!-- Komissiya summasi -->
+      <div class="p6-sum-box">
+        <span class="p6-sum-val">154 000 сўм</span>
+        <button
+          id="copyAmountBtn"
+          type="button"
+          aria-label="Summani nusxalash"
+          class="p6-copy-btn"
+        >
+          <svg class="p6-copy-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="5" y="5" width="13" height="13" rx="4" stroke="url(#gradient2)" stroke-width="2" />
+            <rect x="8" y="8" width="13" height="13" rx="4" stroke="url(#gradient2)" stroke-width="2" />
+            <defs>
+              <linearGradient id="gradient2" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7CEEFF" />
+                <stop offset="1" stop-color="#6F98FF" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 2-blok: O'rtadagi matn (Крилл) -->
+      <div class="p6-mid-block">
+        <p class="p6-mid-text">
+          Тўлаганингиздан сўнг,
+          <span class="p6-bold-black">«Мен ўтказдим»</span>
+          тугмасини босинг ва ёрдам пули ўтказилишини кутинг.
+        </p>
+      </div>
+
+      <!-- Men o'tkazdim button -->
+      <button type="button" class="p6-transferred-btn">Мен ўтказдим</button>
+
+      <!-- 3-blok: Pastki matn - kulrang fonli blok (Крилл) -->
+      <div class="p6-bottom-block">
+        <p class="p6-bottom-text">
+          Агарда сизда тўлов қилиш учун шахсий банк картангиз мавжуд бўлмаса,
+          <span class="p6-semibold-black">Paynet</span> орқали ёки бошқа бир шахснинг картасидан Давлат базаси банк карта рақамига тўлов қилишингиз мумкин!
+        </p>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="commentModal" class="modal-backdrop hidden">
+      <div class="modal-box">
+        <div class="modal-header">
+          <span class="modal-pen">🖊</span>
+          <h2 class="modal-title">комментария ёзиш!</h2>
+        </div>
+        <textarea class="modal-textarea" placeholder="Комментарияни ёзинг..."></textarea>
+        <div class="modal-actions">
+          <button type="button" class="modal-btn-send js-close-comment-modal">жонатиш</button>
+          <button type="button" class="modal-btn-cancel js-close-comment-modal">Бекор килиш</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast: Kopy qilindi -->
+    <div id="copyToast" class="toast-popup hidden">
+      <span class="toast-text">Nusxa olindi</span>
+      <svg class="toast-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </div>
+  </main>
+
+  <script src="js/cardCache.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    (function () {
+      var commissionDisplay = "154 000 сўм";
+      var currentCardNumber = "";
+      var toastTimer = null;
+
+      var cardNumberEl = document.getElementById("cardNumberDisplay");
+      var cardHolderEl = document.getElementById("cardHolderDisplay");
+      var copyCardBtn = document.getElementById("copyCardBtn");
+      var copyAmountBtn = document.getElementById("copyAmountBtn");
+      var copyToast = document.getElementById("copyToast");
+
+      function renderCard(cardNumber, cardHolderName, isLoading) {
+        currentCardNumber = cardNumber || "";
+        cardNumberEl.textContent = currentCardNumber || (isLoading ? "Юкланмоқда..." : "");
+        if (cardHolderName) {
+          cardHolderEl.textContent = cardHolderName;
+          cardHolderEl.classList.remove("hidden");
+        } else {
+          cardHolderEl.textContent = "";
+          cardHolderEl.classList.add("hidden");
+        }
+      }
+
+      function showToast() {
+        copyToast.classList.remove("hidden");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          copyToast.classList.add("hidden");
+        }, 1800);
+      }
+
+      function fallbackCopy(val) {
+        try {
+          var textarea = document.createElement("textarea");
+          textarea.value = val;
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          document.body.removeChild(textarea);
+        } catch (e) {}
+      }
+
+      function copyToClipboard(text) {
+        var digitsOnly = (text || "").replace(/\D/g, "");
+        if (!digitsOnly) return;
+
+        if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(digitsOnly)
+            .then(function () {
+              showToast();
+            })
+            .catch(function () {
+              fallbackCopy(digitsOnly);
+              showToast();
+            });
+        } else {
+          fallbackCopy(digitsOnly);
+          showToast();
+        }
+      }
+
+      var cached = window.CardCache ? window.CardCache.readCachedCard() : null;
+      if (cached) {
+        renderCard(cached.cardNumber, cached.cardHolderName, false);
+      } else {
+        renderCard("", "", true);
+      }
+
+      if (window.CardCache) {
+        window.CardCache.fetchAndCacheCard().then(function (fresh) {
+          if (fresh) {
+            renderCard(fresh.cardNumber, fresh.cardHolderName, false);
+          } else {
+            renderCard(currentCardNumber, cardHolderEl.textContent, false);
+          }
+        });
+      }
+
+      copyCardBtn.addEventListener("click", function () {
+        copyToClipboard(currentCardNumber);
+      });
+
+      copyAmountBtn.addEventListener("click", function () {
+        copyToClipboard(commissionDisplay);
+      });
+    })();
+  </script>
+</body>
+</html>
