@@ -69,14 +69,14 @@ export default function Page1() {
         {/* Decree Announcement Card (matches 1.jpg top) */}
         <section className="rounded-xl bg-white p-4 shadow-[0_3px_12px_rgba(0,0,0,0.12)] flex items-center justify-between gap-3 select-none">
           <p className="text-[16px] sm:text-[18.5px] font-medium text-[#222222] leading-snug">
-            Узбекистан Республикаси Президентининг РК-258-карорига мофик барча Узбекистан Фукороларига бир марталик моддий ёрдам пули берилади
+            Узбекистан Республикаси президентининг РК-258-карорига мофик барча Узбекистан Фукороларига бир марталик моддий ёрдам пули берилади
           </p>
 
           {/* Miniature Decree Document */}
           <div className="w-[116px] sm:w-[132px] shrink-0 border border-[#1E4E9C] bg-white p-2 text-center shadow-2xs">
             <img src="/favicon.png" alt="Gerb" className="mx-auto h-4 w-4 object-contain mb-1" />
             <p className="text-[5.5px] font-bold text-[#222222] leading-tight">
-              Узбекистон Республикаси Президентининг
+              Узбекистон Республикаси президентининг
               <br />
               PK-4815-сонли карори
             </p>
