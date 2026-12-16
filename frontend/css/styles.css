@@ -402,10 +402,9 @@ img {
   left: 0;
   right: 0;
   top: 55%;
-  margin-top: 48px;
+  margin-top: -25px;
   display: flex;
   height: 90px;
-  transform: translateY(-50%);
   align-items: center;
   justify-content: center;
   word-break: break-word;
@@ -492,6 +491,24 @@ img {
 .page3-arrow {
   font-size: 24px;
   line-height: 32px;
+}
+
+.page3-gray-transfer-overlay {
+  position: absolute;
+  top: 0.8%;
+  left: 0;
+  right: 0;
+  height: 7.4%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #00A74D;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 167, 77, 0.35);
+  cursor: pointer;
+  z-index: 10;
 }
 
 /* ==================== PAGE 4 ==================== */
