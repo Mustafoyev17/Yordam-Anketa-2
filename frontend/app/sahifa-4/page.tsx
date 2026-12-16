@@ -94,7 +94,7 @@ export default function Page4() {
           <h2 className="text-center text-[22px] sm:text-[25px] font-bold text-[#222222] leading-snug mb-5">
             Ёрдам пулини олиш учун
             <br />
-            Акетангизни толдиринг
+            Анкетангизни толдиринг
           </h2>
 
           <p className="text-[15px] text-[#333333] mb-2">
