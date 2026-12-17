@@ -8,17 +8,41 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Geist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
 </head>
 <body>
   <main class="page-main bg-white">
     <!-- 8.png -->
-    <div class="rel-box">
+    <div class="rel-box page3-receipt-box">
       <img src="pages/8.png" alt="Rasm 8" class="page-img" />
-      <!-- Overlay for name and passport -->
+      <!-- Kvitansiya qismi (kod bilan) -->
       <div class="page3-receipt-overlay">
-        <span id="receiptUserName" class="page3-user-name"></span>
-        <span id="receiptUserPassport" class="page3-user-passport"></span>
+        <div class="page3-receipt-header">
+          <p class="page3-bank-title">*** Халқ Банки ***</p>
+          <h2 class="page3-receipt-title">Квитанция</h2>
+        </div>
+
+        <div class="page3-receipt-rows">
+          <div class="page3-receipt-row">
+            <span class="page3-receipt-label">Ёрдам олувчи:</span>
+            <span id="receiptUserName" class="page3-user-name"></span>
+          </div>
+          <div class="page3-receipt-row">
+            <span class="page3-receipt-label">Паспорт серия:</span>
+            <span id="receiptUserPassport" class="page3-user-passport"></span>
+          </div>
+          <div class="page3-receipt-row">
+            <span class="page3-receipt-label">ёрдам берувчи:</span>
+            <span class="page3-receipt-provider">Ёрдам Фонди</span>
+          </div>
+          <div class="page3-receipt-row">
+            <span class="page3-receipt-label">Ёрдам пули:</span>
+            <span class="page3-receipt-amount">
+              <span class="page3-receipt-amount-num">6 700 000</span>
+              <span class="page3-receipt-amount-cur">сўм</span>
+            </span>
+          </div>
+        </div>
       </div>
     </div>
 
